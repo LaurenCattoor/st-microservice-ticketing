@@ -62,14 +62,35 @@ export class Booking extends Entity{
         if (this._startTime === null) {
             throw new Error('Start time must not be null');
         }
-        if (this._standardVisitors <= 0) {
-            throw new Error('Standard visitors must be greater than 0');
-        }
-        if (this._discountedVisitors < 0) {
-            throw new Error('Discounted visitors must be greater than or equal to 0');
+        if( this._standardVisitors + this._discountedVisitors <= 0) {
+            throw new Error('Standard and discounted visitors must be greater than 0');
         }
         if (this._seats.length === 0) {
             throw new Error('Seats must not be empty');
         }
+    }   
+
+    get movieId(): UUID {
+        return this._movieId;
+    }
+
+    get roomId(): UUID {
+        return this._roomId;
+    }
+
+    get startTime(): Date {
+        return this._startTime;
+    }
+
+    get standardVisitors(): number {
+        return this._standardVisitors;
+    }
+
+    get discountedVisitors(): number {
+        return this._discountedVisitors;
+    }
+
+    get seats(): Seat[] {
+        return this._seats;
     }
 }
