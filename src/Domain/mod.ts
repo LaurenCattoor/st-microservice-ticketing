@@ -6,3 +6,4 @@ export { Ticket, TicketId } from 'Howestprime.Ticketing/Domain/Ticketing/Ticket.
 export { Order, OrderId } from 'Howestprime.Ticketing/Domain/Ticketing/Order.ts';
 export { Customer } from 'Howestprime.Ticketing/Domain/Ticketing/Customer.ts';
 export { Booking, BookingId } from 'Howestprime.Ticketing/Domain/Ticketing/Booking.ts';
+export { Payment } from 'Howestprime.Ticketing/Domain/Ticketing/Payment.ts';
