@@ -1,1 +1,7 @@
 export { CreateTicketsFromBooking } from 'Howestprime.Ticketing/Domain/Ticketing/CreateTicketsFromBooking.ts';
+
+export { Movie, MovieId } from 'Howestprime.Ticketing/Domain/Ticketing/Movie.ts';
+export { Seat } from 'Howestprime.Ticketing/Domain/Ticketing/Seat.ts';
+export { Ticket, TicketId } from 'Howestprime.Ticketing/Domain/Ticketing/Ticket.ts';
+export { Order, OrderId } from 'Howestprime.Ticketing/Domain/Ticketing/Order.ts';
+export { Customer } from 'Howestprime.Ticketing/Domain/Ticketing/Customer.ts';
