@@ -1,5 +1,5 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
-import { Guard, UUID } from '@domaincrafters/std';
+import { DomainException, Guard, UUID } from '@domaincrafters/std';
 import { Customer, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
 
 
@@ -40,27 +40,70 @@ export class Order extends Entity{
         this._paymentStatus = paymentStatus;
     }
 
-    static create(
+        static create(
         bookingId: UUID,
         customer: Customer,
         tickets: Ticket[],
-        price: number,
         status: string,
         paymentStatus: string
     ): Order {
+        const price = tickets.reduce((total, ticket) => total + ticket.price, 0);
+    
         const order = new Order(OrderId.create(), bookingId, customer, tickets, price, status, paymentStatus);
         order.validateState();
-
+    
         return order;
     }
 
     validateState(): void {
-        this._tickets.forEach((ticket: Ticket) => ticket.validateState());
-        Guard.check(this._price > 0, 'Price must be greater than 0');
-        Guard.check(this._status.length > 0, 'Status must not be empty');
-        Guard.check(this._paymentStatus.length > 0, 'Payment status must not be empty');
-        Guard.check(this._customer.validateState(), 'Customer is not valid');
-        Guard.check(this._bookingId.value.length > 0, 'Booking ID must not be empty');
-        Guard.check(this._tickets.length > 0, 'Tickets must not be empty');
+        this.ensureCustomerIsValid();
+        this.ensureBookingIdIsValid();
+        this.ensureTicketsAreNotEmpty();
+        this.ensureStatusIsValid();
+        this.ensurePaymentStatusIsValid();
+    }
+
+    ensureCustomerIsValid(): void {
+        Guard.check(this._customer, 'customer', DomainException).againstNullOrUndefined();
+    }
+
+    ensureBookingIdIsValid(): void {
+        Guard.check(this._bookingId, 'bookingId', DomainException).againstNullOrUndefined();
+    }
+
+    ensureTicketsAreNotEmpty(): void {
+        Guard.check(this._tickets, 'tickets', DomainException).againstEmpty();
+    }
+
+   ensureStatusIsValid(): void {
+        Guard.check(this._status, 'status', DomainException).againstEmpty();
+}
+
+    ensurePaymentStatusIsValid(): void {
+        Guard.check(this._paymentStatus, 'paymentStatus', DomainException).againstEmpty();
+    }
+
+    get bookingId(): UUID {
+        return this._bookingId;
+    }
+
+    get customer(): Customer {
+        return this._customer;
+    }
+
+    get tickets(): Ticket[] {
+        return this._tickets;
+    }
+
+    get price(): number {
+        return this._price;
+    }
+
+    get status(): string {
+        return this._status;
+    }
+
+    get paymentStatus(): string {
+        return this._paymentStatus;
     }
 }

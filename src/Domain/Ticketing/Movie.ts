@@ -56,4 +56,20 @@ export class Movie extends Entity {
             throw new Error('Poster must not be empty');
         }
     }
+
+    get title(): string {
+        return this._title;
+    }
+
+    get duration(): number {
+        return this._duration;
+    }
+
+    get genres(): string[] {
+        return this._genre;
+    }
+
+    get poster(): string {
+        return this._poster;
+    }
 }

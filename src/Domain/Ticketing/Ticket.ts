@@ -50,5 +50,21 @@ export class Ticket extends Entity {
         Guard.check(this._seat !== null, 'Seat must not be null');
         Guard.check(this._date !== null, 'Date must not be null');
     }
+
+    get price(): number {
+        return this._price;
+    }
+
+    get movie(): Movie {
+        return this._movie;
+    }
+
+    get seat(): Seat {
+        return this._seat;
+    }
+
+    get date(): Date {
+        return this._date;
+    }
 }
 

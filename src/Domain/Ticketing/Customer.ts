@@ -37,4 +37,20 @@ export class Customer {
         Guard.check(this._lastName.length > 0, 'Last name must not be empty');
         Guard.check(this._email.length > 0, 'Email must not be empty');
     }
+
+    get salutation(): string {
+        return this._salutation;
+    }
+
+    get firstName(): string {
+        return this._firstName;
+    }
+
+    get lastName(): string {
+        return this._lastName;
+    }
+
+    get email(): string {
+        return this._email;
+    }
 }
