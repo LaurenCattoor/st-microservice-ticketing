@@ -31,12 +31,13 @@ export class Movie extends Entity {
     }
 
     static create(
+        id: MovieId,
         title: string,
         duration: number,
         genre: string[],
         poster: string
     ): Movie {
-        const movie = new Movie(MovieId.create(), title, duration, genre, poster);
+        const movie = new Movie(id, title, duration, genre, poster);
         movie.validateState();
 
         return movie;

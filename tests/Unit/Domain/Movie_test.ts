@@ -1,13 +1,14 @@
 import { assertEquals } from '@std/assert';
-import { Movie } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Movie, MovieId } from 'Howestprime.Ticketing/Domain/mod.ts';
 
 Deno.test("Creating a movie with valid data", () => {
+    const movieId = MovieId.create();
     const title = "Movie Title";
     const duration = 120;
     const genres = ["Action", "Drama"];
     const posterUrl = "https://example.com/poster.jpg";
 
-    const movie = Movie.create(title, duration, genres, posterUrl);
+    const movie = Movie.create(movieId, title, duration, genres, posterUrl);
 
     assertEquals(movie.title, title);
     assertEquals(movie.duration, duration);
@@ -16,13 +17,14 @@ Deno.test("Creating a movie with valid data", () => {
 });
 
 Deno.test("Creating a movie with empty title", () => {
+    const movieId = MovieId.create();
     const title = "";
     const duration = 120;
     const genres = ["Action", "Drama"];
     const posterUrl = "https://example.com/poster.jpg";
 
     try {
-        Movie.create(title, duration, genres, posterUrl);
+        Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
             assertEquals(error.message, 'Title must not be empty');
@@ -33,13 +35,14 @@ Deno.test("Creating a movie with empty title", () => {
 });
 
 Deno.test("Creating a movie with zero duration", () => {
+    const movieId = MovieId.create();
     const title = "Movie Title";
     const duration = 0;
     const genres = ["Action", "Drama"];
     const posterUrl = "https://example.com/poster.jpg";
 
     try {
-        Movie.create(title, duration, genres, posterUrl);
+        Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
             assertEquals(error.message, 'Duration must be greater than 0');
@@ -50,13 +53,14 @@ Deno.test("Creating a movie with zero duration", () => {
 });
 
 Deno.test("Creating a movie with empty genres", () => {
+    const movieId = MovieId.create();
     const title = "Movie Title";
     const duration = 120;
     const genres: string[] = [];
     const posterUrl = "https://example.com/poster.jpg";
 
     try {
-        Movie.create(title, duration, genres, posterUrl);
+        Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
             assertEquals(error.message, 'Genre must not be empty');
@@ -67,13 +71,14 @@ Deno.test("Creating a movie with empty genres", () => {
 });
 
 Deno.test("Creating a movie with empty poster URL", () => {
+    const movieId = MovieId.create();
     const title = "Movie Title";
     const duration = 120;
     const genres = ["Action", "Drama"];
     const posterUrl = "";
 
     try {
-        Movie.create(title, duration, genres, posterUrl);
+        Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
             assertEquals(error.message, 'Poster must not be empty');

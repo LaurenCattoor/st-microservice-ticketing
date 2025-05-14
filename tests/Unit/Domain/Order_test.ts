@@ -1,12 +1,12 @@
 import { DomainException, UUID } from '@domaincrafters/std';
-import { Customer, Order, Seat, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
-import { Movie } from 'Howestprime.Ticketing/Domain/Ticketing/Movie.ts';
+import { Customer, Order, Seat, Ticket, MovieId, Movie } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { assertEquals, assertThrows} from '@std/assert';
 
 Deno.test("Creating an order with valid data", () => {
     const bookingId = UUID.create();
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@Howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date), Ticket.create(10, movie, Seat.create("Room 1", 2), date)];
     
@@ -23,7 +23,8 @@ Deno.test("Creating an order with valid data", () => {
 Deno.test("Creating an order with null bookingId", () => {
     const bookingId = null as unknown as UUID;
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date), Ticket.create(10, movie, Seat.create("Room 1", 2), date)];
     
@@ -35,7 +36,8 @@ Deno.test("Creating an order with null bookingId", () => {
 Deno.test("Creating an order with empty customer", () => {
     const bookingId = UUID.create();
     const customer = null as unknown as Customer;
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date), Ticket.create(10, movie, Seat.create("Room 1", 2), date)];
     
@@ -48,7 +50,8 @@ Deno.test("Creating an order with empty customer", () => {
 Deno.test("Creating an order with invalid status", () => {
     const bookingId = UUID.create();
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date), Ticket.create(10, movie, Seat.create("Room 1", 2), date)];
     const status = "";
@@ -62,7 +65,8 @@ Deno.test("Creating an order with invalid status", () => {
 Deno.test("Creating an order with invalid payment status", () => {
     const bookingId = UUID.create();
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date), Ticket.create(10, movie, Seat.create("Room 1", 2), date)];
     const status = "Open";
@@ -78,7 +82,8 @@ Deno.test("Creating an order with invalid payment status", () => {
 Deno.test("Creating an order with null customer", () => {
     const bookingId = UUID.create();
     const customer = null as unknown as Customer;
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date)];
 
@@ -90,7 +95,8 @@ Deno.test("Creating an order with null customer", () => {
 Deno.test("Creating an order with null bookingId", () => {
     const bookingId = null as unknown as UUID;
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date)];
 
@@ -111,7 +117,8 @@ Deno.test("Creating an order with empty tickets", () => {
 Deno.test("Creating an order with empty status", () => {
     const bookingId = UUID.create();
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date)];
     const status = "";
@@ -125,7 +132,8 @@ Deno.test("Creating an order with empty status", () => {
 Deno.test("Creating an order with empty payment status", () => {
     const bookingId = UUID.create();
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
-    const movie = Movie.create("Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId,"Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(10, movie, Seat.create("Room 1", 1), date)];
     const status = "Open";
