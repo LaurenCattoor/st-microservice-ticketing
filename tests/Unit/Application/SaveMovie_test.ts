@@ -1,5 +1,5 @@
 import { SaveMovie } from 'Howestprime.Ticketing/Application/mod.ts';
-import { MockMovieRepository, MockUnitOfWork, MockUUIDOutputPort } from 'Howestprime.Ticketing/tests/Unit/Shared/mod.ts';
+import { MockMovieRepository, MockUnitOfWork } from 'Howestprime.Ticketing/tests/Unit/Shared/mod.ts';
 import { Movie} from 'Howestprime.Ticketing/Domain/mod.ts';
 import { assertEquals } from '@std/assert/equals';
 import { UUID } from '@domaincrafters/std';
@@ -7,10 +7,9 @@ import { UUID } from '@domaincrafters/std';
 Deno.test('Use case: SaveMovie with valid data works', async () => {
     // Arrange
     const movieRepository = new MockMovieRepository();
-    const outputPort : MockUUIDOutputPort = new MockUUIDOutputPort();
     const unitOfWork = new MockUnitOfWork();
 
-    const usecase = new SaveMovie(movieRepository, outputPort, unitOfWork);
+    const usecase = new SaveMovie(movieRepository, unitOfWork);
     const input = {
         movieId: UUID.create().toString(),
         title: 'Inception',
@@ -29,5 +28,4 @@ Deno.test('Use case: SaveMovie with valid data works', async () => {
     assertEquals(input.duration, expectedMovie.duration);
     assertEquals(input.genres, expectedMovie.genres);
     assertEquals(input.posterImage, expectedMovie.poster);
-    outputPort.assertPresentCalledWith(expectedMovie.id);
 });

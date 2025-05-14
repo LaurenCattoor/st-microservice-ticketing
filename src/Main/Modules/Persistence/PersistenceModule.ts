@@ -1,30 +1,33 @@
 import { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 
 import {
-    MongoDbClient,
+MongoDbClient,
     MongoDbServices,
 } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
 import { Config } from 'Howestprime.Ticketing/Infrastructure/Shared/mod.ts';
+import { MongoDbMovieRepository, MovieDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
+
 
 export class PersistenceModule {
     static add(serviceCollection: ServiceCollection, config: Config): void {
         MongoDbServices.add(config, serviceCollection);
 
-        // remove this example code, don't use this as a reference
         serviceCollection.addScoped(
-            'BoilePlateRepository',
+            'mongoDbMovieRepository',
             async (serviceProvider: ServiceProvider) => {
-                const mongoDbClient =
-                    (await serviceProvider.getService<MongoDbClient>('mongoDbClient')).getOrThrow(
-                        'MongoDb client not found',
-                    );
 
-                if (!mongoDbClient) {
-                    return {};
-                }
+                const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
+                    .getOrThrow("MongoDB Client not found");
 
-                return {};
-            },
+                const movieDocumentMapper = new MovieDocumentMapper();    
+                return new MongoDbMovieRepository(
+                    mongoDbClient,
+                    movieDocumentMapper
+                )
+            }
         );
+
+        
+
     }
 }
