@@ -1,0 +1,41 @@
+import { Booking, BookingId, Seat } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { UseCase } from '@domaincrafters/application';
+import { BookingRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { UUID } from '@domaincrafters/std';
+
+export interface SaveOpenedBookingInput {
+    bookingId: string;
+    movieId: string;
+    roomId: string;
+    startTime: Date;
+    numberOfStandardSeats: number;
+    numberOfDiscountSeats: number;
+    seats: Seat[];
+}
+
+export class SaveOpenedBooking implements UseCase<SaveOpenedBookingInput, string> {
+    private readonly _bookingRepository: BookingRepository;
+    private readonly _unitOfWork: UnitOfWork;
+    
+
+    constructor(
+        bookingRepository: BookingRepository,
+        unitOfWork: UnitOfWork
+    ) {
+        this._bookingRepository = bookingRepository;
+        this._unitOfWork = unitOfWork;
+    }
+
+    async execute(input: SaveOpenedBookingInput): Promise<string> {
+        return await this._unitOfWork.do(async () => {
+            const bookingId = BookingId.create(input.bookingId);
+            const movieId = UUID.parse(input.movieId);
+            const roomId = UUID.parse(input.roomId);
+
+            const booking : Booking = Booking.create(bookingId, movieId, roomId, input.startTime, input.numberOfStandardSeats, input.numberOfDiscountSeats, input.seats);
+            await this._bookingRepository.save(booking);
+
+            return "Booking with ID: " + booking.id.toString() + " has been saved.";
+        });
+    }
+}

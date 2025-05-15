@@ -39,6 +39,7 @@ export class Booking extends Entity{
     }
 
     static create(
+        id: BookingId,
         movieId: UUID,
         roomId: UUID,
         startTime: Date,
@@ -46,7 +47,7 @@ export class Booking extends Entity{
         discountedVisitors: number,
         seats: Seat[]
     ): Booking {
-        const booking = new Booking(BookingId.create(), movieId, roomId, startTime, standardVisitors, discountedVisitors, seats);
+        const booking = new Booking(id, movieId, roomId, startTime, standardVisitors, discountedVisitors, seats);
         booking.validateState();
 
         return booking;
