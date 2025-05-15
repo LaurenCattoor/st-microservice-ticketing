@@ -17,6 +17,7 @@ export class BookingDocumentMapper implements DocumentMapper<Booking> {
             document.numberOfStandardSeats,
             document.numberOfDiscountSeats,
             document.seats.map((seat: { seatString: string; seatNumber: number }) =>
+                //deno-lint-ignore no-explicit-any
                 new (Seat as any)(seat.seatString, seat.seatNumber)
             ),
         );
