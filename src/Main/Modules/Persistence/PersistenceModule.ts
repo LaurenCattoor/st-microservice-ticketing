@@ -5,7 +5,7 @@ MongoDbClient,
     MongoDbServices,
 } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
 import { Config } from 'Howestprime.Ticketing/Infrastructure/Shared/mod.ts';
-import { MongoDbMovieRepository, MovieDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
+import { BookingDocumentMapper, MongoDbBookingRepository, MongoDbMovieRepository, MovieDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
 
 
 export class PersistenceModule {
@@ -23,6 +23,21 @@ export class PersistenceModule {
                 return new MongoDbMovieRepository(
                     mongoDbClient,
                     movieDocumentMapper
+                )
+            }
+        );
+
+        serviceCollection.addScoped(
+            'mongoDbBookingRepository',
+            async (serviceProvider: ServiceProvider) => {
+
+                const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
+                    .getOrThrow("MongoDB Client not found");
+
+                const bookingDocumentMapper = new BookingDocumentMapper();    
+                return new MongoDbBookingRepository(
+                    mongoDbClient,
+                    bookingDocumentMapper
                 )
             }
         );
