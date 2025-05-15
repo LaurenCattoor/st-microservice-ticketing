@@ -26,7 +26,7 @@
         "include": ["src/"]
     },
     "lock": false,
-    "nodeModulesDir": false,
+    "nodeModulesDir": "none",
     "test": {
         "include": ["tests/"]
     },

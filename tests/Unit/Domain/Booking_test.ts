@@ -1,11 +1,14 @@
 import { UUID } from '@domaincrafters/std';
 import { Booking, Seat } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { assertEquals, assertThrows } from '@std/assert';
+import { BookingId } from 'Howestprime.Ticketing/Domain/Ticketing/Booking.ts';
 
 Deno.test('Creating a booking with valid data returns a booking', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const booking = Booking.create(
+        bookingId,
         movieId,
         roomId,
         new Date(),
@@ -23,8 +26,10 @@ Deno.test('Creating a booking with valid data returns a booking', () => {
 
 Deno.test('Creating a booking with null movieId throws an error', () => {
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             null as unknown as UUID, // Simulate an invalid UUID
             roomId,
             new Date(),
@@ -38,8 +43,10 @@ Deno.test('Creating a booking with null movieId throws an error', () => {
 
 Deno.test('Creating a booking with null roomId throws an error', () => {
     const movieId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             movieId,
             null as unknown as UUID, // Simulate an invalid UUID
             new Date(),
@@ -54,8 +61,10 @@ Deno.test('Creating a booking with null roomId throws an error', () => {
 Deno.test('Creating a booking with null startTime throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             movieId,
             roomId,
             null as unknown as Date, // Simulate an invalid date
@@ -70,8 +79,10 @@ Deno.test('Creating a booking with null startTime throws an error', () => {
 Deno.test('Creating a booking with 0 visitors throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             movieId,
             roomId,
             new Date(),
@@ -86,8 +97,10 @@ Deno.test('Creating a booking with 0 visitors throws an error', () => {
 Deno.test('Creating a booking with empty seats throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             movieId,
             roomId,
             new Date(),
@@ -102,8 +115,10 @@ Deno.test('Creating a booking with empty seats throws an error', () => {
 Deno.test('Creating a booking with invalid room throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const bookingId = BookingId.create();
     const error = assertThrows(() => {
         Booking.create(
+            bookingId,
             movieId,
             roomId,
             new Date(),
@@ -120,6 +135,7 @@ Deno.test('Creating a booking with invalid seat throws an error', () => {
     const roomId = UUID.create();
     const error = assertThrows(() => {
         Booking.create(
+            BookingId.create(),
             movieId,
             roomId,
             new Date(),
