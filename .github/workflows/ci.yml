@@ -16,23 +16,24 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
+    
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
-          deno-version: v1.x
-
+          deno-version: v2.x
+    
       - name: Install dependencies
         run: deno cache src/
-
+    
       - name: Deno check
         run: deno check src/
-
+    
       - name: Deno lint
-        run: deno lint src/
-
+        run: deno lint src
+    
       - name: Run unit tests
         run: deno test --allow-all
+
 
   code-coverage:
     name: Code Coverage
