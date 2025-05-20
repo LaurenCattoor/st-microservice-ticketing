@@ -1,3 +1,5 @@
+import { Booking, Movie, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+
 const PRICES = {
     standardVisitors: 12,
     discountedVisitors: 9,
@@ -10,18 +12,34 @@ export class CreateTicketsFromBooking {
         return new CreateTicketsFromBooking();
     }
 
-    /*
-    // Implements this code
-    execute(booking: Booking): Ticket[] {
-    }
-    */
+    execute(booking: Booking, movie: Movie): Ticket[] {
+        const tickets: Ticket[] = [];
 
-    // remove this example code, don't use this as a reference
-    public removeThisMethod() {
-        if (PRICES.standardVisitors > 0) {
-            return;
+        
+        for (let i = 0; i < booking.standardVisitors; i++) {
+            const seat = booking.seats[i];
+            if (seat) {
+                tickets.push(Ticket.create(
+                    PRICES.standardVisitors,
+                    movie,
+                    seat,
+                    booking.startTime
+                ));
+            }
         }
 
-        return PRICES.discountedVisitors;
+        for (let i = 0; i < booking.discountedVisitors; i++) {
+            const seat = booking.seats[i];
+            if (seat) {
+                tickets.push(Ticket.create(
+                    PRICES.discountedVisitors,
+                    movie,
+                    seat,
+                    booking.startTime
+                ));
+            }
+        }
+
+        return tickets;
     }
 }
