@@ -29,6 +29,7 @@ export class SaveOpenedBooking implements UseCase<SaveOpenedBookingInput, string
     async execute(input: SaveOpenedBookingInput): Promise<string> {
         return await this._unitOfWork.do(async () => {
             const bookingId = BookingId.create(input.bookingId);
+            
             const movieId = UUID.parse(input.movieId);
             const roomId = UUID.parse(input.roomId);
 

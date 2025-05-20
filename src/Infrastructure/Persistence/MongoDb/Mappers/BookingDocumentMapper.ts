@@ -4,7 +4,12 @@ import { Document } from '@mongodb';
 
 export class BookingDocumentMapper implements DocumentMapper<Booking> {
     toDocument(booking: Booking): Document {
-        return mapEntityToDocument(booking);
+        const doc = mapEntityToDocument(booking);
+        // Forceer startTime naar een geldig Date-object
+        doc.startTime = booking.startTime instanceof Date
+            ? booking.startTime
+            : new Date(booking.startTime);
+        return doc;
     }
 
     reconstitute(document: Document): Booking {
