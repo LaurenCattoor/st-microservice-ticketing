@@ -32,7 +32,7 @@ export class SaveOpenedBookingController implements AmqpController<SaveOpenedBoo
         Guard.check(request.startTime).againstEmpty("Start time cannot be empty");
         Guard.check(request.numberOfStandardVisitors).againstNegative("Number of standard visitors cannot be negative");
         Guard.check(request.numberOfDiscountVisitors).againstNegative("Number of discount visitors cannot be negative");
-        Guard.check(request.seatNumbers).againstNegative("Seats cannot be empty");
+        Guard.check(request.seatNumbers).againstNullOrUndefined("Seats cannot be empty");
 
         return {
             bookingId: request.id,
