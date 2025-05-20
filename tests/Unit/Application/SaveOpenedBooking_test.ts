@@ -9,15 +9,15 @@ Deno.test('Use case: SaveOpenedBooking with valid data works', async () => {
     const unitOfWork = new MockUnitOfWork();
 
     const usecase = new SaveOpenedBooking(bookingRepository, unitOfWork);
-    const Seats : string[] = ["Room 1;1", "Room 1;2", "Room 1;3"];
+    const seatNumbers : number[] = [1,2,3];
     const input = {
         bookingId: UUID.create().toString(),
         movieId: UUID.create().toString(),
-        roomId: UUID.create().toString(),
+        roomId: "f38145ab-9f1e-4778-90f4-b911fb5e15a7",
         startTime: new Date(),
         numberOfStandardSeats: 2,
         numberOfDiscountSeats: 1,
-        seats: Seats
+        seatNumbers: seatNumbers
     };
 
     // Act

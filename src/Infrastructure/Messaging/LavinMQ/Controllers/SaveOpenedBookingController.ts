@@ -10,7 +10,7 @@ export interface SaveOpenedBookingRequest {
     startTime: string;
     numberOfStandardVisitors: number;
     numberOfDiscountVisitors: number;
-    seats: string[];
+    seatNumbers: number[];
 }
 
 export class SaveOpenedBookingController implements AmqpController<SaveOpenedBookingRequest> {
@@ -32,7 +32,7 @@ export class SaveOpenedBookingController implements AmqpController<SaveOpenedBoo
         Guard.check(request.startTime).againstEmpty("Start time cannot be empty");
         Guard.check(request.numberOfStandardVisitors).againstNegative("Number of standard visitors cannot be negative");
         Guard.check(request.numberOfDiscountVisitors).againstNegative("Number of discount visitors cannot be negative");
-        Guard.check(request.seats).againstEmpty("Seats cannot be empty");
+        Guard.check(request.seatNumbers).againstNegative("Seats cannot be empty");
 
         return {
             bookingId: request.id,
@@ -41,7 +41,7 @@ export class SaveOpenedBookingController implements AmqpController<SaveOpenedBoo
             startTime: new Date(request.startTime),
             numberOfStandardSeats: request.numberOfStandardVisitors,
             numberOfDiscountSeats: request.numberOfDiscountVisitors,
-            seats: request.seats
+            seatNumbers: request.seatNumbers
         };
     }
 } 

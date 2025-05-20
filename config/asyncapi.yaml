@@ -190,7 +190,7 @@ components:
           items:
             type: string
           description: The list of genres for the movie.
-        poster:
+        posterUrl:
           type: string
           description: The poster of the movie.
       required:
@@ -198,7 +198,7 @@ components:
         - title
         - duration
         - genres
-        - poster
+        - posterUrl
 
     MovieEvent:
       type: object
@@ -252,7 +252,7 @@ components:
         seatNumbers:
           type: array
           items:
-            type: string
+            type: integer
           description: List of reserved seat numbers.
       required:
         - bookingId

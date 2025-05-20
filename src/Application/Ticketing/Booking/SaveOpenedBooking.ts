@@ -10,7 +10,7 @@ export interface SaveOpenedBookingInput {
     startTime: Date;
     numberOfStandardSeats: number;
     numberOfDiscountSeats: number;
-    seats: string[];
+    seatNumbers: number[];
 }
 
 export class SaveOpenedBooking implements UseCase<SaveOpenedBookingInput, string> {
@@ -33,10 +33,18 @@ export class SaveOpenedBooking implements UseCase<SaveOpenedBookingInput, string
             const movieId = UUID.parse(input.movieId);
             const roomId = UUID.parse(input.roomId);
 
-            const seats: Seat[] = input.seats.map(seatStr => {
-                const [seatString = '', seatNumber = '0'] = seatStr.split(';');
-                return Seat.create(seatString, Number(seatNumber));
-            });
+            const seats : Seat[] = [];
+
+            if (input.roomId == "f38145ab-9f1e-4778-90f4-b911fb5e15a7" ){
+                input.seatNumbers.forEach((seatNumber) => {
+                    seats.push(Seat.create("Room 1", seatNumber));
+                });
+            } else if (input.roomId == "45bfe58a-c9ba-44b6-911e-c1387f6e1ace") {
+                input.seatNumbers.forEach((seatNumber) => {
+                    seats.push(Seat.create("Room 2", seatNumber));
+                });
+            }
+
             const booking : Booking = Booking.create(bookingId, movieId, roomId, input.startTime, input.numberOfStandardSeats, input.numberOfDiscountSeats, seats);
             await this._bookingRepository.save(booking);
 

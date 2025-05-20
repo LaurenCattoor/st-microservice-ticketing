@@ -9,7 +9,7 @@ export interface SaveMovieRequest {
     title: string;
     duration: number;
     genres: string[];
-    poster: string;
+    posterUrl: string;
 }
 
 export class SaveMovieController implements AmqpController<SaveMovieRequest>{
@@ -30,14 +30,14 @@ export class SaveMovieController implements AmqpController<SaveMovieRequest>{
         Guard.check(request.title).againstEmpty("Movie title cannot be empty");
         Guard.check(request.duration).againstNegative("Movie duration cannot be empty");
         Guard.check(request.genres).againstEmpty("Movie genres cannot be empty");
-        Guard.check(request.poster).againstEmpty("Movie poster cannot be empty");
+        Guard.check(request.posterUrl).againstEmpty("Movie poster cannot be empty");
 
         return {
             movieId: request.id,
             title: request.title,
             duration: request.duration,
             genres: request.genres,
-            posterImage: request.poster
+            posterImage: request.posterUrl
         };
     }
 
