@@ -1,5 +1,5 @@
 import { RequestValidator, WebApiController, WebApiRequest, WebApiResult } from 'Howestprime.Ticketing/Infrastructure/WebApi/Shared/mod.ts';
-import { RouterContext } from 'https://jsr.io/@oak/oak/17.1.4/router.ts';
+import { RouterContext } from '@oak/oak';
 import { GetOrderByIdInput } from 'Howestprime.Ticketing/Application/mod.ts';
 import { GetOrderByIdData} from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 import { UseCase } from '@domaincrafters/application';
