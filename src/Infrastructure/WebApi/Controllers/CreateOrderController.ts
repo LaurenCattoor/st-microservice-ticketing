@@ -1,0 +1,60 @@
+import { RouterContext } from '@oak/oak';
+import { RequestValidator, WebApiController, WebApiRequest, WebApiResult } from '../Shared/mod.ts';
+import { UseCase } from '@domaincrafters/application';
+import { Guard } from '@domaincrafters/std';
+import { CreateOrderInput } from 'Howestprime.Ticketing/Application/mod.ts';
+
+export interface CreateOrderBody {
+    bookingId: string;
+    customer: {
+        salution: string;
+        firstName: string;
+        lastName: string;
+        email: string;
+    };
+    agreedToTerms: boolean;
+}
+
+export class CreateOrderController implements WebApiController{
+    private readonly _createOrder: UseCase<CreateOrderInput, string>;
+
+    constructor(createOrder: UseCase<CreateOrderInput, string>) {
+        this._createOrder = createOrder;
+    }
+
+    async handle(ctx: RouterContext<string>): Promise<void> {
+        const request: WebApiRequest = await WebApiRequest.create(ctx, this.validateRequest);
+
+        const createOrderBody: CreateOrderBody =  await request.body<CreateOrderBody>();
+
+        const createOrderInput: CreateOrderInput = {
+            bookingId: createOrderBody.bookingId,
+            salution: createOrderBody.customer.salution,
+            firstName: createOrderBody.customer.firstName,
+            lastName: createOrderBody.customer.lastName,
+            email: createOrderBody.customer.email,
+            agreedToTerms: createOrderBody.agreedToTerms,
+        }
+
+        const orderId: string = await this._createOrder.execute(createOrderInput);
+
+        WebApiResult.created(ctx, `orders/${orderId}`);
+    }
+
+    private async validateRequest(ctx: RouterContext<string>): Promise<void> {
+        const body: CreateOrderBody = await ctx.request.body.json() as CreateOrderBody;
+
+        RequestValidator
+            .create([
+                () => Guard.check(body.bookingId).againstEmpty(),
+                () => Guard.check(body.customer.salution).againstEmpty(),
+                () => Guard.check(body.customer.firstName).againstEmpty(),
+                () => Guard.check(body.customer.lastName).againstEmpty(),
+                () => Guard.check(body.customer.email).againstEmpty(),
+                () => Guard.check(body.agreedToTerms).againstNullOrUndefined(),
+            ])
+            .onValidationFailure('Invalid request')
+            .validate();
+    }
+}
+

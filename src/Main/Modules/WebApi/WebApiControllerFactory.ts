@@ -7,7 +7,10 @@ import {
 import { RouterContext } from '@oak/oak';
 
 import { ServiceProvider } from '@domaincrafters/di';
-import { UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { BookingRepository, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+
+import { CreateOrderController } from '../../../Infrastructure/WebApi/mod.ts';
+import { CreateOrder } from '../../../Application/mod.ts';
 
 export class WebApiControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;
@@ -16,21 +19,14 @@ export class WebApiControllerFactory implements ControllerFactory {
         this._serviceProvider = serviceProvider;
     }
 
-    create(ctx: RouterContext<string>): Promise<WebApiController> {
+    async create(ctx: RouterContext<string>): Promise<WebApiController> {
         if (!ctx.routeName) {
             throw new IllegalStateException('Route name is not defined');
         }
 
         switch (ctx.routeName) {
-            // remove this example code
-            case 'YourController1.name':
-                console.log('Creating CreateOrderController');
-                return this.createBoilerPlateController();
-
-            // remove this example code
-            case 'YourController2.name':
-                console.log('Creating GetOrderByOrderIdController');
-                return this.createBoilerPlateController();
+            case CreateOrderController.name:
+                return await this.createCreateOrderController();
 
             default:
                 throw new IllegalStateException(
@@ -39,15 +35,26 @@ export class WebApiControllerFactory implements ControllerFactory {
         }
     }
 
-    // remove this example code, don't use this as a reference
-    private async createBoilerPlateController(): Promise<WebApiController> {
-        const unitOfWork: UnitOfWork =
-            (await this._serviceProvider.getService<UnitOfWork>('mongoDbUnitOfWork'))
-                .getOrThrow('Unit of work not found');
+    private async createCreateOrderController()
+    : Promise<CreateOrderController> {
 
-        if (!unitOfWork) {
-            return {} as WebApiController;
-        }
-        return {} as WebApiController;
+        const unitOfWork: UnitOfWork = (await this._serviceProvider.getService<UnitOfWork>('mongoDbUnitOfWork')).value;
+        const bookingRepository = (await this._serviceProvider.getService<BookingRepository>('mongoDbBookingRepository')).value;
+        const orderRepository = (await this._serviceProvider.getService<OrderRepository>('mongoDbOrderRepository')).value;
+        const ticketRepository = (await this._serviceProvider.getService<TicketRepository>('mongoDbTicketRepository')).value;
+        const movieRepository = (await this._serviceProvider.getService<MovieRepository>('mongoDbMovieRepository')).value;
+
+        const createOrder: CreateOrder = new CreateOrder(
+            bookingRepository,
+            unitOfWork,
+            orderRepository,
+            ticketRepository,
+            movieRepository
+        );
+
+
+        return new CreateOrderController(
+            createOrder
+        );
     }
 }

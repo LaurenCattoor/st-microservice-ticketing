@@ -5,7 +5,7 @@ MongoDbClient,
     MongoDbServices,
 } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
 import { Config } from 'Howestprime.Ticketing/Infrastructure/Shared/mod.ts';
-import { BookingDocumentMapper, MongoDbBookingRepository, MongoDbMovieRepository, MovieDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
+import { BookingDocumentMapper, MongoDbBookingRepository, MongoDbMovieRepository, MongoDbOrderRepository, MongoDbTicketRepository, MovieDocumentMapper, OrderDocumentMapper, TicketDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
 
 
 export class PersistenceModule {
@@ -42,7 +42,34 @@ export class PersistenceModule {
             }
         );
 
-        
+        serviceCollection.addScoped(
+            'mongoDbOrderRepository',
+            async (serviceProvider: ServiceProvider) => {
 
+                const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
+                    .getOrThrow("MongoDB Client not found");
+
+                const orderDocumentMapper = new OrderDocumentMapper();    
+                return new MongoDbOrderRepository(
+                    mongoDbClient,
+                    orderDocumentMapper
+                )
+            }
+        );
+
+        serviceCollection.addScoped(
+            'mongoDbTicketRepository',
+            async (serviceProvider: ServiceProvider) => {
+
+                const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
+                    .getOrThrow("MongoDB Client not found");
+
+                const ticketDocumentMapper = new TicketDocumentMapper();    
+                return new MongoDbTicketRepository(
+                    mongoDbClient,
+                    ticketDocumentMapper
+                )
+            }
+        );
     }
 }

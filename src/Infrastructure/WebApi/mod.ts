@@ -1,0 +1,1 @@
+export { CreateOrderController } from 'Howestprime.Ticketing/Infrastructure/WebApi/Controllers/CreateOrderController.ts';

@@ -11,6 +11,7 @@ export interface CreateOrderInput {
     firstName: string;
     lastName: string;
     email: string;
+    agreedToTerms: boolean;
 }
 
 export class CreateOrder implements UseCase<CreateOrderInput, string> {
@@ -35,6 +36,9 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
     }
 
     async execute(input: CreateOrderInput): Promise<string> {
+        if (!input.agreedToTerms) {
+            throw new Error('You must agree to the terms and conditions.');
+        }
         return await this._unitOfWork.do(async () => {
             const bookingId = BookingId.create(input.bookingId);
             const optionalBooking = await this._bookingRepository.byId(bookingId);
@@ -44,6 +48,7 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
             }
 
             const booking = optionalBooking.value;
+            console.log('Booking:', booking);
             const optionalMovie = await this._movieRepository.byId(MovieId.create(booking.movieId.toString()));
 
             if (!optionalMovie) {
@@ -51,6 +56,7 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
             }
 
             const movie = optionalMovie.value;
+            console.log('Movie:', movie);
 
             const tickets = CreateTicketsFromBooking.create().execute(booking, movie);
 

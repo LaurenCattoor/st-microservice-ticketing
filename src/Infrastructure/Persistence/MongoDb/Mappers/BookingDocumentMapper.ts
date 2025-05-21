@@ -23,8 +23,8 @@ export class BookingDocumentMapper implements DocumentMapper<Booking> {
             document.movieId,
             document.roomId,
             startTime,
-            document.numberOfStandardSeats,
-            document.numberOfDiscountSeats,
+            document.standardVisitors,
+            document.discountedVisitors,
             document.seats
         );
     

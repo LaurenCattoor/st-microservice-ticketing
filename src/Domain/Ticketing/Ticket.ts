@@ -33,12 +33,13 @@ export class Ticket extends Entity {
     }
 
     static create(
+        id: TicketId,
         price: number,
         movie: Movie,
         seat: Seat,
         date: Date
     ): Ticket {
-        const ticket = new Ticket(TicketId.create(), price, movie, seat, date);
+        const ticket = new Ticket(id, price, movie, seat, date);
         ticket.validateState();
 
         return ticket;

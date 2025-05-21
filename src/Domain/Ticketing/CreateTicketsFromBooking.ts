@@ -1,4 +1,5 @@
 import { Booking, Movie, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { TicketId } from './Ticket.ts';
 
 const PRICES = {
     standardVisitors: 12,
@@ -20,6 +21,7 @@ export class CreateTicketsFromBooking {
             const seat = booking.seats[i];
             if (seat) {
                 tickets.push(Ticket.create(
+                    TicketId.create(),
                     PRICES.standardVisitors,
                     movie,
                     seat,
@@ -32,6 +34,7 @@ export class CreateTicketsFromBooking {
             const seat = booking.seats[i];
             if (seat) {
                 tickets.push(Ticket.create(
+                    TicketId.create(),
                     PRICES.discountedVisitors,
                     movie,
                     seat,

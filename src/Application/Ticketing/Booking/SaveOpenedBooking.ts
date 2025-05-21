@@ -8,8 +8,8 @@ export interface SaveOpenedBookingInput {
     movieId: string;
     roomId: string;
     startTime: Date;
-    numberOfStandardSeats: number;
-    numberOfDiscountSeats: number;
+    standardVisitors: number;
+    discountedVisitors: number;
     seatNumbers: number[];
 }
 
