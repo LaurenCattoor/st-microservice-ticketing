@@ -2,7 +2,7 @@ import { OrderData, TicketData } from 'Howestprime.Ticketing/Application/Contrac
 import { UUID } from '@domaincrafters/std';
 import { Customer, Movie, Seat} from 'Howestprime.Ticketing/Domain/mod.ts';
 import { MovieId } from 'Howestprime.Ticketing/Domain/Ticketing/Movie.ts';
-import { MockGetOrderByIdQuery } from '../Shared/MockGetOrderByIdQuery.ts';
+import { MockGetOrderByIdQuery } from 'Howestprime.Ticketing/tests/Unit/Shared/MockGetOrderByIdQuery.ts';
 import { GetOrderById, GetOrderByIdInput } from 'Howestprime.Ticketing/Application/mod.ts';
 
 import { assertEquals } from '@std/assert/equals';

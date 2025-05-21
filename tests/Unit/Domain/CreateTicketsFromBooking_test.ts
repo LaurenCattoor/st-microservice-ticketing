@@ -1,5 +1,5 @@
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { CreateTicketsFromBooking } from "../../../src/Domain/Ticketing/CreateTicketsFromBooking.ts";
+import { assertEquals } from "@std/assert/equals";
+import { CreateTicketsFromBooking } from "Howestprime.Ticketing/Domain/Ticketing/CreateTicketsFromBooking.ts";
 import { Booking, BookingId, Movie, MovieId, Seat } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { UUID } from '@domaincrafters/std';
 
