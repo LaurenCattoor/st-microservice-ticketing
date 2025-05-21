@@ -7,10 +7,10 @@ import {
 import { RouterContext } from '@oak/oak';
 
 import { ServiceProvider } from '@domaincrafters/di';
-import { BookingRepository, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { BookingRepository, GetOrderByIdQuery, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
-import { CreateOrderController } from '../../../Infrastructure/WebApi/mod.ts';
-import { CreateOrder } from '../../../Application/mod.ts';
+import { CreateOrderController, GetOrderByIdController } from '../../../Infrastructure/WebApi/mod.ts';
+import { CreateOrder, GetOrderById } from '../../../Application/mod.ts';
 
 export class WebApiControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;
@@ -27,6 +27,8 @@ export class WebApiControllerFactory implements ControllerFactory {
         switch (ctx.routeName) {
             case CreateOrderController.name:
                 return await this.createCreateOrderController();
+            case GetOrderByIdController.name:
+                return await this.createGetOrderByIdController();
 
             default:
                 throw new IllegalStateException(
@@ -55,6 +57,19 @@ export class WebApiControllerFactory implements ControllerFactory {
 
         return new CreateOrderController(
             createOrder
+        );
+    }
+
+    private async createGetOrderByIdController() : Promise<GetOrderByIdController> {
+        const getOrderByIdQuery: GetOrderByIdQuery = (await this._serviceProvider.getService<GetOrderByIdQuery>('mongoDbGetOrderByOrderIdQuery'))
+            .getOrThrow("OrderByIdQuery not found");
+            
+        const getOrderById: GetOrderById = new GetOrderById(
+            getOrderByIdQuery
+        );  
+        
+        return new GetOrderByIdController(
+            getOrderById
         );
     }
 }

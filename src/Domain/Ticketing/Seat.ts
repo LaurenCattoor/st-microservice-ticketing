@@ -22,4 +22,12 @@ export class Seat {
             throw new Error('Seat number must be greater than 0');
         }
     }
+
+    get room(): string {
+        return this._room;
+    }
+
+    get seat(): number {
+        return this._seat;
+    }
 }

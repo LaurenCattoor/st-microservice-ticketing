@@ -6,3 +6,4 @@ export { OrderDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persis
 export { TicketDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/TicketDocumentMapper.ts';
 export { BookingDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/BookingDocumentMapper.ts';
 export {MovieDocumentMapper} from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/MovieDocumentMapper.ts';
+export { MongoDbGetOrderByOrderIdQuery } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Queries/MongoDbGetOrderByOrderIdQuery.ts';

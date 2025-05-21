@@ -1,13 +1,12 @@
 import { UseCase } from '@domaincrafters/application';
-
-import { GetOrderByIdQuery, OrderData } from '../../Contracts/mod.ts';
+import { GetOrderByIdData, GetOrderByIdQuery } from '../../Contracts/mod.ts';
 
 export interface GetOrderByIdInput {
     orderId: string;
 }
 
 
-export class GetOrderById implements UseCase<GetOrderByIdInput, OrderData> {
+export class GetOrderById implements UseCase<GetOrderByIdInput, GetOrderByIdData> {
 
     private readonly _query: GetOrderByIdQuery;
 
@@ -15,7 +14,7 @@ export class GetOrderById implements UseCase<GetOrderByIdInput, OrderData> {
         this._query = query;
     }
 
-    async execute(input: GetOrderByIdInput): Promise<OrderData> {
+    async execute(input: GetOrderByIdInput): Promise<GetOrderByIdData> {
         return await this._query.fetch(input.orderId);
     }
     

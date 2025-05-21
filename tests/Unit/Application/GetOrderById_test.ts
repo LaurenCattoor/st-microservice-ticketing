@@ -1,4 +1,4 @@
-import { OrderData, TicketData } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { TicketData } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 import { UUID } from '@domaincrafters/std';
 import { Customer, Movie, Seat} from 'Howestprime.Ticketing/Domain/mod.ts';
 import { MovieId } from 'Howestprime.Ticketing/Domain/Ticketing/Movie.ts';
@@ -6,6 +6,7 @@ import { MockGetOrderByIdQuery } from 'Howestprime.Ticketing/tests/Unit/Shared/M
 import { GetOrderById, GetOrderByIdInput } from 'Howestprime.Ticketing/Application/mod.ts';
 
 import { assertEquals } from '@std/assert/equals';
+import { GetOrderByIdData } from 'Howestprime.Ticketing/Application/Contracts/Ports/GetOrderByIdQuery.ts';
 
 
 Deno.test("GetOrderById with valid data works", async () => {
@@ -30,15 +31,17 @@ Deno.test("GetOrderById with valid data works", async () => {
     }
 
 
-    const orderData1: OrderData = {
-        id: orderId1,
-        bookingId: bookingId1,
-        customer: customer1,
-        items: [ticketData1],
-        price: price1
+    const orderData1: GetOrderByIdData = {
+        orders: [{
+            id: orderId1,
+            bookingId: bookingId1,
+            customer: customer1,
+            tickets: [ticketData1],
+            price: price1
+        }]
     };
 
-    const getOrderById: MockGetOrderByIdQuery = new MockGetOrderByIdQuery([orderData1]);
+    const getOrderById: MockGetOrderByIdQuery = new MockGetOrderByIdQuery(orderData1);
 
     const usecase: GetOrderById = new GetOrderById(getOrderById);
 
@@ -46,6 +49,6 @@ Deno.test("GetOrderById with valid data works", async () => {
 
     const result = await usecase.execute(input);
 
-    assertEquals(result.id, orderData1.id);
+    assertEquals(result.orders?.[0]?.id!, orderData1.orders?.[0]?.id!);
 
 });    

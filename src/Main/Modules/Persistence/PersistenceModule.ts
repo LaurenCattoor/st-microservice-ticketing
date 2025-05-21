@@ -5,7 +5,7 @@ MongoDbClient,
     MongoDbServices,
 } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
 import { Config } from 'Howestprime.Ticketing/Infrastructure/Shared/mod.ts';
-import { BookingDocumentMapper, MongoDbBookingRepository, MongoDbMovieRepository, MongoDbOrderRepository, MongoDbTicketRepository, MovieDocumentMapper, OrderDocumentMapper, TicketDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
+import { BookingDocumentMapper, MongoDbBookingRepository, MongoDbGetOrderByOrderIdQuery, MongoDbMovieRepository, MongoDbOrderRepository, MongoDbTicketRepository, MovieDocumentMapper, OrderDocumentMapper, TicketDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/mod.ts';
 
 
 export class PersistenceModule {
@@ -70,6 +70,16 @@ export class PersistenceModule {
                     ticketDocumentMapper
                 )
             }
+        );
+
+        serviceCollection.addScoped(
+            'mongoDbGetOrderByOrderIdQuery',
+            async (_serviceProvider: ServiceProvider) => {
+                const mongoDbClient: MongoDbClient =
+                    (await _serviceProvider.getService<MongoDbClient>('mongoDbClient')).value;
+
+                return new MongoDbGetOrderByOrderIdQuery(mongoDbClient);
+            },
         );
     }
 }

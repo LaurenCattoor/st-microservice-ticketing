@@ -12,7 +12,7 @@ export interface CreateOrderBody {
         lastName: string;
         email: string;
     };
-    agreedToTerms: boolean;
+    agreed: boolean;
 }
 
 export class CreateOrderController implements WebApiController{
@@ -33,7 +33,7 @@ export class CreateOrderController implements WebApiController{
             firstName: createOrderBody.customer.firstName,
             lastName: createOrderBody.customer.lastName,
             email: createOrderBody.customer.email,
-            agreedToTerms: createOrderBody.agreedToTerms,
+            agreedToTerms: createOrderBody.agreed,
         }
 
         const orderId: string = await this._createOrder.execute(createOrderInput);
@@ -51,7 +51,7 @@ export class CreateOrderController implements WebApiController{
                 () => Guard.check(body.customer.firstName).againstEmpty(),
                 () => Guard.check(body.customer.lastName).againstEmpty(),
                 () => Guard.check(body.customer.email).againstEmpty(),
-                () => Guard.check(body.agreedToTerms).againstNullOrUndefined(),
+                () => Guard.check(body.agreed).againstNullOrUndefined(),
             ])
             .onValidationFailure('Invalid request')
             .validate();

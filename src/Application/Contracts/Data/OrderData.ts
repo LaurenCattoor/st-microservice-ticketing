@@ -6,6 +6,6 @@ export interface OrderData {
     id: UUID;
     bookingId: UUID;
     customer: Customer;
-    items: TicketData[];
+    tickets: TicketData[];
     price: number;
 }

@@ -9,6 +9,7 @@ export type { TicketRepository } from 'Howestprime.Ticketing/Domain/Ticketing/Ti
 
 // -- QUERIES --
 export type { GetOrderByIdQuery} from 'Howestprime.Ticketing/Application/Contracts/Ports/GetOrderByIdQuery.ts';
+export type { GetOrderByIdData } from 'Howestprime.Ticketing/Application/Contracts/Ports/GetOrderByIdQuery.ts';
 
 export type {
     PaymentResponse,
