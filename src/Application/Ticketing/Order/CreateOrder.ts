@@ -7,7 +7,7 @@ import { UUID } from '@domaincrafters/std';
 
 export interface CreateOrderInput {
     bookingId: string;
-    salution: string;
+    salutation: string;
     firstName: string;
     lastName: string;
     email: string;
@@ -48,7 +48,6 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
             }
 
             const booking = optionalBooking.value;
-            console.log('Booking:', booking);
             const optionalMovie = await this._movieRepository.byId(MovieId.create(booking.movieId.toString()));
 
             if (!optionalMovie) {
@@ -56,12 +55,11 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
             }
 
             const movie = optionalMovie.value;
-            console.log('Movie:', movie);
 
             const tickets = CreateTicketsFromBooking.create().execute(booking, movie);
 
             const customer = Customer.create(
-                input.salution,
+                input.salutation,
                 input.firstName,
                 input.lastName,
                 input.email

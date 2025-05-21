@@ -27,7 +27,7 @@ Deno.test("CreateOrder: met geldige data werkt", async () => {
 
     const input = {
         bookingId: bookingId.toString(),
-        salution: customer.salutation, 
+        salutation: customer.salutation, 
         firstName: customer.firstName,
         lastName: customer.lastName,
         email: customer.email,
@@ -72,7 +72,7 @@ Deno.test("CreateOrder with invalid bookingId", async () => {
     const mockUnitOfWork = new MockUnitOfWork();
     const input = {
         bookingId: bookingId2.toString(),
-        salution: customer.salutation,
+        salutation: customer.salutation,
         firstName: customer.firstName,
         lastName: customer.lastName,
         email: customer.email,
@@ -114,7 +114,7 @@ Deno.test("CreateOrder with invalid movieId", async () => {
 
     const input = {
         bookingId: bookingId.toString(),
-        salution: customer.salutation,
+        salutation: customer.salutation,
         firstName: customer.firstName,
         lastName: customer.lastName,
         email: customer.email,
@@ -157,7 +157,7 @@ Deno.test("CreateOrder without agreedToTerms", async () => {
 
     const input = {
         bookingId: bookingId.toString(),
-        salution: customer.salutation,
+        salutation: customer.salutation,
         firstName: customer.firstName,
         lastName: customer.lastName,
         email: customer.email,

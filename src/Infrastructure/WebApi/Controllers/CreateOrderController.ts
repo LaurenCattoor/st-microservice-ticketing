@@ -7,7 +7,7 @@ import { CreateOrderInput } from 'Howestprime.Ticketing/Application/mod.ts';
 export interface CreateOrderBody {
     bookingId: string;
     customer: {
-        salution: string;
+        salutation: string;
         firstName: string;
         lastName: string;
         email: string;
@@ -29,7 +29,7 @@ export class CreateOrderController implements WebApiController{
 
         const createOrderInput: CreateOrderInput = {
             bookingId: createOrderBody.bookingId,
-            salution: createOrderBody.customer.salution,
+            salutation: createOrderBody.customer.salutation,
             firstName: createOrderBody.customer.firstName,
             lastName: createOrderBody.customer.lastName,
             email: createOrderBody.customer.email,
@@ -47,7 +47,7 @@ export class CreateOrderController implements WebApiController{
         RequestValidator
             .create([
                 () => Guard.check(body.bookingId).againstEmpty(),
-                () => Guard.check(body.customer.salution).againstEmpty(),
+                () => Guard.check(body.customer.salutation).againstEmpty(),
                 () => Guard.check(body.customer.firstName).againstEmpty(),
                 () => Guard.check(body.customer.lastName).againstEmpty(),
                 () => Guard.check(body.customer.email).againstEmpty(),
