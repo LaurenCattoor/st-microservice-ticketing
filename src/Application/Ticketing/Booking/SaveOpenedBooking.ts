@@ -45,7 +45,7 @@ export class SaveOpenedBooking implements UseCase<SaveOpenedBookingInput, string
                 });
             }
 
-            const booking : Booking = Booking.create(bookingId, movieId, roomId, input.startTime, input.numberOfStandardSeats, input.numberOfDiscountSeats, seats);
+            const booking : Booking = Booking.create(bookingId, movieId, roomId, input.startTime, input.standardVisitors, input.discountedVisitors, seats);
             await this._bookingRepository.save(booking);
 
             return "Booking with ID: " + booking.id.toString() + " has been saved.";

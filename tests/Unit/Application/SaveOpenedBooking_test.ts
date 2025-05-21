@@ -15,8 +15,8 @@ Deno.test('Use case: SaveOpenedBooking with valid data works for Room 1', async 
         movieId: UUID.create().toString(),
         roomId: "f38145ab-9f1e-4778-90f4-b911fb5e15a7",
         startTime: new Date(),
-        numberOfStandardSeats: 2,
-        numberOfDiscountSeats: 1,
+        standardVisitors: 2,
+        discountedVisitors: 1,
         seatNumbers: seatNumbers
     };
 
@@ -40,8 +40,8 @@ Deno.test('Use case: SaveOpenedBooking with valid data works for Room 2', async 
         movieId: UUID.create().toString(),
         roomId: "45bfe58a-c9ba-44b6-911e-c1387f6e1ace",
         startTime: new Date(),
-        numberOfStandardSeats: 2,
-        numberOfDiscountSeats: 1,
+        standardVisitors: 2,
+        discountedVisitors: 1,
         seatNumbers: seatNumbers
     };
 

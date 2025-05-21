@@ -39,8 +39,8 @@ export class SaveOpenedBookingController implements AmqpController<SaveOpenedBoo
             movieId: request.movieId,
             roomId: request.room,
             startTime: new Date(request.time),
-            numberOfStandardSeats: request.standardVisitors,
-            numberOfDiscountSeats: request.discountedVisitors,
+            standardVisitors: request.standardVisitors,
+            discountedVisitors: request.discountedVisitors,
             seatNumbers: request.seatNumbers
         };
     }
