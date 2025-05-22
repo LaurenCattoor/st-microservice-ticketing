@@ -5,11 +5,11 @@ import { Guard } from '@domaincrafters/std';
 
 
 export interface SaveMovieRequest {
-    id : string;
-    title: string;
-    duration: number;
-    genres: string[];
-    posterUrl: string;
+    MovieId : string;
+    Title: string;
+    Duration: number;
+    Genre: string[];
+    PosterUrl: string;
 }
 
 export class SaveMovieController implements AmqpController<SaveMovieRequest>{
@@ -26,18 +26,19 @@ export class SaveMovieController implements AmqpController<SaveMovieRequest>{
     }
 
     private buildInput(request: SaveMovieRequest): SaveMovieInput {
-        Guard.check(request.id).againstEmpty("Movie ID cannot be empty");
-        Guard.check(request.title).againstEmpty("Movie title cannot be empty");
-        Guard.check(request.duration).againstNegative("Movie duration cannot be empty");
-        Guard.check(request.genres).againstEmpty("Movie genres cannot be empty");
-        Guard.check(request.posterUrl).againstEmpty("Movie poster cannot be empty");
+        console.log(request);
+        Guard.check(request.MovieId).againstEmpty("Movie ID cannot be empty");
+        Guard.check(request.Title).againstEmpty("Movie title cannot be empty");
+        Guard.check(request.Duration).againstNegative("Movie duration cannot be empty");
+        Guard.check(request.Genre).againstEmpty("Movie genres cannot be empty");
+        Guard.check(request.PosterUrl).againstEmpty("Movie poster cannot be empty");
 
         return {
-            movieId: request.id,
-            title: request.title,
-            duration: request.duration,
-            genres: request.genres,
-            posterImage: request.posterUrl
+            movieId: request.MovieId,
+            title: request.Title,
+            duration: request.Duration,
+            genres: request.Genre,
+            posterImage: request.PosterUrl
         };
     }
 
