@@ -5,23 +5,16 @@ import { Movie, MovieId } from 'Howestprime.Ticketing/Domain/mod.ts';
 
 export class MovieDocumentMapper implements DocumentMapper<Movie> {
     toDocument(movie: Movie): Document {
-        // Zorg dat genres altijd als array wordt opgeslagen
-        const doc = mapEntityToDocument(movie);
-        doc.genres = Array.isArray(movie.genres) ? movie.genres : [];
-        // Verwijder eventueel foutieve 'genre' veld
-        delete doc.genre;
-        return doc;
+        return mapEntityToDocument(movie);
     }
 
     reconstitute(document: Document): Movie {
-        // Gebruik alleen het 'genres' veld als array
-        const genres = Array.isArray(document.genres) ? document.genres : [];
         //deno-lint-ignore no-explicit-any
         const movie : Movie = new (Movie as any)(
             MovieId.create(document._id),
             document.title,
             document.duration,
-            genres,
+            document.genre,
             document.poster,
         );
 

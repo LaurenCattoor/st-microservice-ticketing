@@ -25,7 +25,7 @@ export class GetOrderByIdController implements WebApiController {
         if(!data.orders || data.orders.length === 0) {
             ctx.response.status = 404;
             ctx.response.body = {
-                message: "Invalid input data"
+                message: "No orders found with the provided order ID.",
             };
             return;
         }
@@ -67,7 +67,7 @@ export class GetOrderByIdController implements WebApiController {
                     title: item.movie.title,
                     duration: item.movie.duration,
                     image: item.movie.poster,
-                    genres: item.movie.genres,
+                    genres: item.movie.genre,
                 },
                 seat: {
                     room: item.seat.room,

@@ -4,25 +4,17 @@ import { Document } from '@mongodb';
 
 export class BookingDocumentMapper implements DocumentMapper<Booking> {
     toDocument(booking: Booking): Document {
-        const doc = mapEntityToDocument(booking);
-        // Forceer startTime naar een geldig Date-object
-        doc.startTime = booking.startTime instanceof Date
-            ? booking.startTime
-            : new Date(booking.startTime);
-        return doc;
+        return mapEntityToDocument(booking);
     }
 
     reconstitute(document: Document): Booking {
-        const startTime = document.startTime instanceof Date
-            ? document.startTime
-            : new Date(document.startTime);
 
         //deno-lint-ignore no-explicit-any
         const booking: Booking = new (Booking as any)(
             BookingId.create(document._id),
             document.movieId,
             document.roomId,
-            startTime,
+            document.startTime,
             document.standardVisitors,
             document.discountedVisitors,
             document.seats

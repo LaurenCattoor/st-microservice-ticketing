@@ -33,7 +33,7 @@ export class CreateOrderController implements WebApiController{
             firstName: createOrderBody.customer.firstName,
             lastName: createOrderBody.customer.lastName,
             email: createOrderBody.customer.email,
-            agreedToTerms: createOrderBody.agreed,
+            agreedToTerms: createOrderBody.agreed
         }
 
         const orderId: string = await this._createOrder.execute(createOrderInput);

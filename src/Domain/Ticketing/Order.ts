@@ -16,7 +16,7 @@ export class OrderId extends UUIDEntityId{
 export class Order extends Entity{
     private readonly _bookingId: UUID;
     private readonly _customer: Customer; 
-    private readonly _tickets: Ticket[];
+    private readonly _tickets: Ticket[] = [];
     private readonly _price : number;
     private readonly _status: string;
     private readonly _paymentStatus: string;

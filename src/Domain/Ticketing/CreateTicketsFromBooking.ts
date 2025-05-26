@@ -30,7 +30,7 @@ export class CreateTicketsFromBooking {
             }
         }
 
-        for (let i = 0; i < booking.discountedVisitors; i++) {
+        for (let i = booking.standardVisitors; i < (booking.discountedVisitors + booking.standardVisitors); i++) {
             const seat = booking.seats[i];
             if (seat) {
                 tickets.push(Ticket.create(

@@ -25,6 +25,11 @@ export function mapEntityToDocument(entity: any): any {
         return entity.toString();
     }
 
+    // Check if the entity is a Date object
+    if (entity instanceof Date) {
+        return entity.toISOString();
+    }
+
     if (entity !== null && typeof entity === 'object') {
         const newObj: Record<string, unknown> = {};
         for (const key in entity) {

@@ -14,7 +14,7 @@ export class MovieId extends UUIDEntityId {
 export class Movie extends Entity {
     private readonly _title: string;
     private readonly _duration: number;
-    private readonly _genre: string[];
+    private readonly _genre: string[] = [];
     private readonly _poster : string;
 
     private constructor(
@@ -75,7 +75,7 @@ export class Movie extends Entity {
         return this._duration;
     }
 
-    get genres(): string[] {
+    get genre(): string[] {
         return this._genre;
     }
 
