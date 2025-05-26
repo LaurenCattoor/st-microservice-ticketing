@@ -33,9 +33,10 @@ Deno.test("Creating a payment with valid parameters", () => {
 });
 
 Deno.test("Creating a payment with empty payment method", () => {
+    const invalidPaymentMethod = "";
     const error = assertThrows(() => {
         Payment.create(
-            "",
+            invalidPaymentMethod,
             "1234567890123456",
             "12/25",
             "123",
@@ -45,14 +46,15 @@ Deno.test("Creating a payment with empty payment method", () => {
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Payment method must not be empty');
+    assertEquals((error as Error).message, `Payment method must not be empty cannot be empty. Actual value: "${invalidPaymentMethod}".`);
 });
 
 Deno.test("Creating a payment with empty card number", () => {
+    const invalidCardNumber = "";
     const error = assertThrows(() => {
         Payment.create(
             "Credit Card",
-            "",
+            invalidCardNumber,
             "12/25",
             "123",
             UUID.create(),
@@ -61,15 +63,16 @@ Deno.test("Creating a payment with empty card number", () => {
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Card number must not be empty');
+    assertEquals((error as Error).message, `Card number must not be empty cannot be empty. Actual value: "${invalidCardNumber}".`);
 });
 
 Deno.test("Creating a payment with empty expiry date", () => {
+    const invalidExpiryDate = "";
     const error = assertThrows(() => {
         Payment.create(
             "Credit Card",
             "1234567890123456",
-            "",
+            invalidExpiryDate,
             "123",
             UUID.create(),
             UUID.create(),
@@ -77,42 +80,45 @@ Deno.test("Creating a payment with empty expiry date", () => {
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Expiry date must not be empty');
+    assertEquals((error as Error).message, `Expiry date must not be empty cannot be empty. Actual value: "${invalidExpiryDate}".`);
 });
 
 Deno.test("Creating a payment with empty CVV", () => {
+    const invalidCVV = "";
     const error = assertThrows(() => {
         Payment.create(
             "Credit Card",
             "1234567890123456",
             "12/25",
-            "",
+            invalidCVV,
             UUID.create(),
             UUID.create(),
             100,
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'CVV must not be empty');
+    assertEquals((error as Error).message, `CVV must not be empty cannot be empty. Actual value: "${invalidCVV}".`);
 });
 
 Deno.test("Creating a payment with empty order ID", () => {
+    const invalidOrderId = null as unknown as UUID;
     const error = assertThrows(() => {
         Payment.create(
             "Credit Card",
             "1234567890123456",
             "12/25",
             "123",
-            null as unknown as UUID,
+            invalidOrderId,
             UUID.create(),
             100,
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Order ID must not be null');
+    assertEquals((error as Error).message, `Order ID must not be null or undefined cannot be null or undefined. Actual value: ${invalidOrderId}.`);
 });
 
 Deno.test("Creating a payment with empty booking ID", () => {
+    const invalidBookingId = null as unknown as UUID;
     const error = assertThrows(() => {
         Payment.create(
             "Credit Card",
@@ -120,12 +126,12 @@ Deno.test("Creating a payment with empty booking ID", () => {
             "12/25",
             "123",
             UUID.create(),
-            null as unknown as UUID,
+            invalidBookingId,
             100,
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Booking ID must not be null');
+    assertEquals((error as Error).message, `Booking ID must not be null or undefined cannot be null or undefined. Actual value: ${invalidBookingId}.`);
 });
 
 Deno.test("Creating a payment with negative amount", () => {
@@ -141,7 +147,7 @@ Deno.test("Creating a payment with negative amount", () => {
             "Pending"
         );
     });
-    assertEquals((error as Error).message, 'Amount must be greater than 0');
+    assertEquals((error as Error).message, `Amount must be a positive number cannot be negative. Actual value: -100.`);
 });
 
 Deno.test("Creating a payment with empty status", () => {
@@ -157,5 +163,5 @@ Deno.test("Creating a payment with empty status", () => {
             ""
         );
     });
-    assertEquals((error as Error).message, 'Status must not be empty');
+    assertEquals((error as Error).message, `Status must not be empty cannot be empty. Actual value: "".`);
 });

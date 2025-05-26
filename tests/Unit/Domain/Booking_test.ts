@@ -116,6 +116,7 @@ Deno.test('Creating a booking with invalid room throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
     const bookingId = BookingId.create();
+    const invalidRoom = ""; 
     const error = assertThrows(() => {
         Booking.create(
             bookingId,
@@ -124,15 +125,16 @@ Deno.test('Creating a booking with invalid room throws an error', () => {
             new Date(),
             2,
             1,
-            [Seat.create("", -1)] // Invalid Room
+            [Seat.create(invalidRoom, -1)] // Invalid Room
         );
     });
-    assertEquals((error as Error).message, 'Room must not be empty');
+    assertEquals((error as Error).message, `Room must not be empty cannot be empty. Actual value: "${invalidRoom}".`);
 });
 
 Deno.test('Creating a booking with invalid seat throws an error', () => {
     const movieId = UUID.create();
     const roomId = UUID.create();
+    const invalidSeat = -1;
     const error = assertThrows(() => {
         Booking.create(
             BookingId.create(),
@@ -141,10 +143,10 @@ Deno.test('Creating a booking with invalid seat throws an error', () => {
             new Date(),
             2,
             1,
-            [Seat.create("Room 1", -1)] // Invalid seat
+            [Seat.create("Room 1", invalidSeat)] // Invalid seat
         );
     });
-    assertEquals((error as Error).message, 'Seat number must be greater than 0');
+    assertEquals((error as Error).message, `Seat number must be greater than 0 cannot be negative. Actual value: ${invalidSeat}.`);
 });
 
     

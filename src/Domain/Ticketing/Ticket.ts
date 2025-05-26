@@ -46,10 +46,10 @@ export class Ticket extends Entity {
     }
 
     validateState(): void {
-        Guard.check(this._price > 0, 'Price must be greater than 0');
-        Guard.check(this._movie !== null, 'Movie must not be null');
-        Guard.check(this._seat !== null, 'Seat must not be null');
-        Guard.check(this._date !== null, 'Date must not be null');
+        Guard.check(this._price, 'Price must be greater than 0').againstNegative();
+        Guard.check(this._movie, 'Movie must not be null').againstNullOrUndefined();
+        Guard.check(this._seat, 'Seat must not be null').againstNullOrUndefined();
+        Guard.check(this._date, 'Date must not be null').againstNullOrUndefined();
     }
 
     get price(): number {

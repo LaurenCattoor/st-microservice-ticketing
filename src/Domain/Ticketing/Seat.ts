@@ -1,3 +1,5 @@
+import { Guard } from '@domaincrafters/std';
+
 export class Seat {
     private readonly _room : string;
     private readonly _seat : number;
@@ -15,12 +17,16 @@ export class Seat {
     }
 
     validateState(): void {
-        if (this._room.length === 0) {
-            throw new Error('Room must not be empty');
-        }
-        if (this._seat <= 0) {
-            throw new Error('Seat number must be greater than 0');
-        }
+        this.ensureRoomIsValid();
+        this.ensureSeatIsValid();
+    }
+
+    ensureRoomIsValid(): void {
+        Guard.check(this._room, 'Room must not be empty').againstEmpty();
+    }
+
+    ensureSeatIsValid(): void {
+        Guard.check(this._seat, 'Seat number must be greater than 0').againstNegative();
     }
 
     get room(): string {

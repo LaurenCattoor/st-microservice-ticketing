@@ -1,4 +1,5 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
+import { Guard } from '@domaincrafters/std';
 
 export class MovieId extends UUIDEntityId {
     private constructor(id?: string) {
@@ -44,18 +45,26 @@ export class Movie extends Entity {
     }
 
     validateState(): void {
-        if (this._title.length === 0) {
-            throw new Error('Title must not be empty');
-        }
-        if (this._duration <= 0) {
-            throw new Error('Duration must be greater than 0');
-        }
-        if (this._genre.length === 0) {
-            throw new Error('Genre must not be empty');
-        }
-        if (this._poster.length === 0) {
-            throw new Error('Poster must not be empty');
-        }
+       this.ensureTitleIsValid();
+         this.ensureDurationIsValid();
+        this.ensureGenresAreValid();
+        this.ensurePosterIsValid();
+    }
+
+    ensureTitleIsValid(): void {
+        Guard.check(this._title, 'Title must not be empty').againstEmpty();
+    }
+
+    ensureDurationIsValid(): void {
+        Guard.check(this._duration, 'Duration must be greater than 0').againstNegative();
+    }
+
+    ensureGenresAreValid(): void {
+        Guard.check(this._genre, 'Genre must not be empty').againstEmpty();
+    }
+
+    ensurePosterIsValid(): void {
+        Guard.check(this._poster, 'Poster must not be empty').againstEmpty();
     }
 
     get title(): string {

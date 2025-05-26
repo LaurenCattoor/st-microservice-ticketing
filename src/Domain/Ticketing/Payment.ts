@@ -1,4 +1,4 @@
-import { UUID } from '@domaincrafters/std';
+import { Guard, UUID } from '@domaincrafters/std';
 
 export class Payment {
     private readonly _paymentMethod: string;
@@ -47,30 +47,38 @@ export class Payment {
     }
 
     validateState(): void {
-        if (this._paymentMethod.length === 0) {
-            throw new Error('Payment method must not be empty');
-        }
-        if (this._cardNumber.length === 0) {
-            throw new Error('Card number must not be empty');
-        }
-        if (this._expiryDate.length === 0) {
-            throw new Error('Expiry date must not be empty');
-        }
-        if (this._cvv.length === 0) {
-            throw new Error('CVV must not be empty');
-        }
-        if (this._orderId === null) {
-            throw new Error('Order ID must not be null');
-        }
-        if (this._bookingId === null) {
-            throw new Error('Booking ID must not be null');
-        }
-        if (this._amount <= 0) {
-            throw new Error('Amount must be greater than 0');
-        }
-        if (this._status.length === 0) {
-            throw new Error('Status must not be empty');
-        }
+        this.ensurePaymentMethodIsValid();
+        this.ensureCardDetailsAreValid();
+        this.ensureOrderIdIsValid();
+        this.ensureBookingIdIsValid();
+        this.ensureAmountIsValid();
+        this.ensureStatusIsValid();
+    }
+
+    ensurePaymentMethodIsValid(): void {
+        Guard.check(this._paymentMethod, 'Payment method must not be empty').againstEmpty();
+    }
+
+    ensureCardDetailsAreValid(): void {
+        Guard.check(this._cardNumber, 'Card number must not be empty').againstEmpty();
+        Guard.check(this._expiryDate, 'Expiry date must not be empty').againstEmpty();
+        Guard.check(this._cvv, 'CVV must not be empty').againstEmpty();
+    }
+
+    ensureOrderIdIsValid(): void {
+        Guard.check(this._orderId, 'Order ID must not be null or undefined').againstNullOrUndefined();
+    }
+
+    ensureBookingIdIsValid(): void {
+        Guard.check(this._bookingId, 'Booking ID must not be null or undefined').againstNullOrUndefined();
+    }
+
+    ensureAmountIsValid(): void {
+        Guard.check(this._amount, 'Amount must be a positive number').againstNegative();
+    }
+
+    ensureStatusIsValid(): void {
+        Guard.check(this._status, 'Status must not be empty').againstEmpty();
     }
 
     get paymentMethod(): string {

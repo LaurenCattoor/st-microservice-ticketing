@@ -27,7 +27,7 @@ Deno.test("Creating a movie with empty title", () => {
         Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
-            assertEquals(error.message, 'Title must not be empty');
+            assertEquals(error.message, `Title must not be empty cannot be empty. Actual value: "${title}".`);
         } else {
             throw error;
         }
@@ -63,7 +63,7 @@ Deno.test("Creating a movie with empty genres", () => {
         Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
-            assertEquals(error.message, 'Genre must not be empty');
+            assertEquals(error.message, `Genre must not be empty cannot be empty. Actual value: [].`);
         } else {
             throw error;
         }
@@ -81,7 +81,7 @@ Deno.test("Creating a movie with empty poster URL", () => {
         Movie.create(movieId, title, duration, genres, posterUrl);
     } catch (error) {
         if (error instanceof Error) {
-            assertEquals(error.message, 'Poster must not be empty');
+            assertEquals(error.message, `Poster must not be empty cannot be empty. Actual value: "${posterUrl}".`);	
         } else {
             throw error;
         }
