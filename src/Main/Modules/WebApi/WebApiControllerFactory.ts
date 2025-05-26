@@ -9,8 +9,8 @@ import { RouterContext } from '@oak/oak';
 import { ServiceProvider } from '@domaincrafters/di';
 import { BookingRepository, GetOrderByIdQuery, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
-import { CreateOrderController, GetOrderByIdController } from '../../../Infrastructure/WebApi/mod.ts';
-import { CreateOrder, GetOrderById } from '../../../Application/mod.ts';
+import { CreateOrderController, GetOrderByIdController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
+import { CreateOrder, GetOrderById } from 'Howestprime.Ticketing/Application/mod.ts';
 
 export class WebApiControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;

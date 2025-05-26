@@ -1,7 +1,7 @@
 import { UseCase } from '@domaincrafters/application';
-import { BookingRepository, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from '../../Contracts/mod.ts';
-import { BookingId, Customer, MovieId, Order } from '../../../Domain/mod.ts';
-import { CreateTicketsFromBooking } from '../../../Domain/Ticketing/CreateTicketsFromBooking.ts';
+import { BookingRepository, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { BookingId, Customer, MovieId, Order } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { CreateTicketsFromBooking } from 'Howestprime.Ticketing/Domain/Ticketing/CreateTicketsFromBooking.ts';
 import { UUID } from '@domaincrafters/std';
 
 

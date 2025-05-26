@@ -1,5 +1,5 @@
 import { UUID } from '@domaincrafters/std';
-import { Movie, Seat } from '../../../Domain/mod.ts';
+import { Movie, Seat } from 'Howestprime.Ticketing/Domain/mod.ts';
 
 export interface TicketData {
     id: UUID;

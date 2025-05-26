@@ -1,5 +1,5 @@
 import { UseCase } from '@domaincrafters/application';
-import { GetOrderByIdData, GetOrderByIdQuery } from '../../Contracts/mod.ts';
+import { GetOrderByIdData, GetOrderByIdQuery } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
 export interface GetOrderByIdInput {
     orderId: string;

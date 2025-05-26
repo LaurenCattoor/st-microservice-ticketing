@@ -1,5 +1,3 @@
-
-
 export interface Order {
     id: string;
     bookingId: string;

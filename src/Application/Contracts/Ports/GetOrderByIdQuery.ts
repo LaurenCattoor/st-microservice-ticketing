@@ -1,5 +1,4 @@
-
-import { OrderData } from '../mod.ts';
+import { OrderData } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
 export interface GetOrderByIdData {
     orders: OrderData[];

@@ -1,5 +1,5 @@
 import { Collection } from '@mongodb';
-import { GetOrderByIdData, GetOrderByIdQuery, OrderData } from '../../../../Application/Contracts/mod.ts';
+import { GetOrderByIdData, GetOrderByIdQuery, OrderData } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 import { MongoDbClient } from '../Shared/mod.ts';
 
 export class MongoDbGetOrderByOrderIdQuery implements GetOrderByIdQuery {
