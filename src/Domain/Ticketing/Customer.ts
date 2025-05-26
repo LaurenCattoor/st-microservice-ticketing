@@ -32,10 +32,26 @@ export class Customer {
     }
 
     validateState(): void {
-        Guard.check(this._salutation.length > 0, 'Salutation must not be empty');
-        Guard.check(this._firstName.length > 0, 'First name must not be empty');
-        Guard.check(this._lastName.length > 0, 'Last name must not be empty');
-        Guard.check(this._email.length > 0, 'Email must not be empty');
+        this.ensureSalutationIsValid();
+        this.ensureFirstNameIsValid();
+        this.ensureLastNameIsValid();
+        this.ensureEmailIsValid();
+    }
+
+    ensureSalutationIsValid(): void {
+        Guard.check(this._salutation, 'Salutation must not be empty').againstEmpty();
+    }
+
+    ensureFirstNameIsValid(): void {
+        Guard.check(this._firstName, 'First name must not be empty').againstEmpty();
+    }
+
+    ensureLastNameIsValid(): void {
+        Guard.check(this._lastName, 'Last name must not be empty').againstEmpty();
+    }
+
+    ensureEmailIsValid(): void {
+        Guard.check(this._email, 'Email must not be empty').againstEmpty();
     }
 
     get salutation(): string {

@@ -45,8 +45,8 @@ export class Movie extends Entity {
     }
 
     validateState(): void {
-       this.ensureTitleIsValid();
-         this.ensureDurationIsValid();
+        this.ensureTitleIsValid();
+        this.ensureDurationIsValid();
         this.ensureGenresAreValid();
         this.ensurePosterIsValid();
     }
