@@ -99,8 +99,8 @@ export class MockMovieRepository implements MovieRepository {
             `Expected ${movie1.duration} to be equal to ${movie2.duration}`,
         );
         assert(
-            JSON.stringify(movie1.genres) === JSON.stringify(movie2.genres),
-            `Expected genres ${movie1.genres} to be equal to ${movie2.genres}`,
+            JSON.stringify(movie1.genre) === JSON.stringify(movie2.genre),
+            `Expected genres ${movie1.genre} to be equal to ${movie2.genre}`,
         );
         assert(
             movie1.poster === movie2.poster,

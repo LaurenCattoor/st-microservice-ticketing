@@ -14,7 +14,7 @@ Deno.test("CreateTicketsFromBooking", () => {
         new Date(),
         2,
         1,
-        [Seat.create("Room 1", 1), Seat.create("Room 1", 2)]
+        [Seat.create("Room 1", 1), Seat.create("Room 1", 2), Seat.create("Room 1", 3)]
     );
 
     const title = "This is a test movie";

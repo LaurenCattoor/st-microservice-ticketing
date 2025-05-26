@@ -26,6 +26,6 @@ Deno.test('Use case: SaveMovie with valid data works', async () => {
     movieRepository.assertSaveCalledWith(expectedMovie, 1);
     assertEquals(input.title, expectedMovie.title);
     assertEquals(input.duration, expectedMovie.duration);
-    assertEquals(input.genres, expectedMovie.genres);
+    assertEquals(input.genres, expectedMovie.genre);
     assertEquals(input.posterImage, expectedMovie.poster);
 });

@@ -12,7 +12,7 @@ Deno.test("Creating a movie with valid data", () => {
 
     assertEquals(movie.title, title);
     assertEquals(movie.duration, duration);
-    assertEquals(movie.genres, genres);
+    assertEquals(movie.genre, genres);
     assertEquals(movie.poster, posterUrl);
 });
 
