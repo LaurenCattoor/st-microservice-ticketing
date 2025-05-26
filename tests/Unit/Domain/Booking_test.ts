@@ -38,7 +38,7 @@ Deno.test('Creating a booking with null movieId throws an error', () => {
             [Seat.create("Room 1", 1), Seat.create("Room 1", 2)]
         );
     });
-    assertEquals((error as Error).message, 'Movie ID must not be null');
+    assertEquals((error as Error).message, 'Movie ID must not be null Actual value: null.');
 });
 
 Deno.test('Creating a booking with null roomId throws an error', () => {
@@ -55,7 +55,7 @@ Deno.test('Creating a booking with null roomId throws an error', () => {
             [Seat.create("Room 1", 1), Seat.create("Room 1", 2)]
         );
     });
-    assertEquals((error as Error).message, 'Room ID must not be null');
+    assertEquals((error as Error).message, 'Room ID must not be null Actual value: null.');
 });
 
 Deno.test('Creating a booking with null startTime throws an error', () => {
@@ -73,7 +73,7 @@ Deno.test('Creating a booking with null startTime throws an error', () => {
             [Seat.create("Room 1", 1), Seat.create("Room 1", 2)]
         );
     });
-    assertEquals((error as Error).message, 'Start time must not be null');
+    assertEquals((error as Error).message, 'Start time must not be null Actual value: null.');
 });
 
 Deno.test('Creating a booking with 0 visitors throws an error', () => {
@@ -91,7 +91,7 @@ Deno.test('Creating a booking with 0 visitors throws an error', () => {
             [Seat.create("Room 1", 1), Seat.create("Room 1", 2)]
         );
     });
-    assertEquals((error as Error).message, 'Standard and discounted visitors must be greater than 0');
+    assertEquals((error as Error).message, 'Total visitors must be greater than zero Actual value: 0.');
 });
 
 Deno.test('Creating a booking with empty seats throws an error', () => {
@@ -109,7 +109,7 @@ Deno.test('Creating a booking with empty seats throws an error', () => {
             []
         );
     });
-    assertEquals((error as Error).message, 'Seats must not be empty');
+    assertEquals((error as Error).message, 'Seats must not be empty Actual value: [].');
 });
 
 Deno.test('Creating a booking with invalid room throws an error', () => {

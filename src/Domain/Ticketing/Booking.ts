@@ -1,5 +1,5 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
-import { UUID } from '@domaincrafters/std';
+import { Guard, UUID } from '@domaincrafters/std';
 import { Seat } from 'Howestprime.Ticketing/Domain/mod.ts';
 
 export class BookingId extends UUIDEntityId {
@@ -54,22 +54,43 @@ export class Booking extends Entity{
     }
 
     validateState(): void {
-        if (this._movieId === null) {
-            throw new Error('Movie ID must not be null');
-        }
-        if (this._roomId === null) {
-            throw new Error('Room ID must not be null');
-        }
-        if (this._startTime === null) {
-            throw new Error('Start time must not be null');
-        }
-        if( this._standardVisitors + this._discountedVisitors <= 0) {
-            throw new Error('Standard and discounted visitors must be greater than 0');
-        }
-        if (this._seats.length === 0) {
-            throw new Error('Seats must not be empty');
-        }
+        this.ensureMovieIdIsNotNull();
+        this.ensureRoomIdIsNotNull();
+        this.ensureStartTimeIsNotNull();
+        this.ensureStandardVisitorsAreNotNegative();
+        this.ensureDiscountedVisitorsAreNotNegative();
+        this.ensureSeatsAreNotEmpty();
+        this.ensureVisitors(); 
     }   
+
+    private ensureMovieIdIsNotNull(): void {
+        Guard.check(this._movieId).againstNullOrUndefined("Movie ID must not be null");
+    }
+
+    private ensureRoomIdIsNotNull(): void {
+        Guard.check(this._roomId).againstNullOrUndefined("Room ID must not be null");
+    }
+
+    private ensureStartTimeIsNotNull(): void {
+        Guard.check(this._startTime).againstNullOrUndefined("Start time must not be null");
+    }
+
+    private ensureStandardVisitorsAreNotNegative(): void {
+        Guard.check(this._standardVisitors).againstNegative("Standard visitors must not be negative");
+    }
+
+    private ensureDiscountedVisitorsAreNotNegative(): void {
+        Guard.check(this._discountedVisitors).againstNegative("Discounted visitors must not be negative");
+    }
+
+    private ensureSeatsAreNotEmpty(): void {
+        Guard.check(this._seats).againstEmpty("Seats must not be empty");
+    }
+
+    private ensureVisitors(): void {
+        const totalVisitors = this._standardVisitors + this._discountedVisitors;
+        Guard.check(totalVisitors).againstZero("Total visitors must be greater than zero");
+    }
 
     get movieId(): UUID {
         return this._movieId;
