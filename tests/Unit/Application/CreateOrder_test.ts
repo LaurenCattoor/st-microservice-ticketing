@@ -90,7 +90,7 @@ Deno.test("CreateOrder with invalid bookingId", async () => {
     await assertRejects(
         async () => await usecase.execute(input),
         Error,
-        "Value not found."
+        `Booking with ID: ${bookingId2.toString()} not found.`
     );
 });
 
@@ -132,7 +132,7 @@ Deno.test("CreateOrder with invalid movieId", async () => {
     await assertRejects(
         async () => await usecase.execute(input),
         Error,
-        "Value not found."
+        `Movie with ID: ${movieId.toString()} not found.`
     );
 });
 
