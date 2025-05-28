@@ -8,8 +8,8 @@ export interface CreateOrderBody {
     bookingId: string;
     customer: {
         salutation: string;
-        firstName: string;
-        lastName: string;
+        firstname: string;
+        lastname: string;
         email: string;
     };
     agreed: boolean;
@@ -30,15 +30,15 @@ export class CreateOrderController implements WebApiController{
         const createOrderInput: CreateOrderInput = {
             bookingId: createOrderBody.bookingId,
             salutation: createOrderBody.customer.salutation,
-            firstName: createOrderBody.customer.firstName,
-            lastName: createOrderBody.customer.lastName,
+            firstName: createOrderBody.customer.firstname,
+            lastName: createOrderBody.customer.lastname,
             email: createOrderBody.customer.email,
-            agreedToTerms: createOrderBody.agreed
+            agreedToTerms: true
         }
 
         const orderId: string = await this._createOrder.execute(createOrderInput);
 
-        WebApiResult.created(ctx, `orders/${orderId}`);
+        WebApiResult.created(ctx, `api/orders/${orderId}`);
     }
 
     private async validateRequest(ctx: RouterContext<string>): Promise<void> {
@@ -48,8 +48,8 @@ export class CreateOrderController implements WebApiController{
             .create([
                 () => Guard.check(body.bookingId).againstEmpty(),
                 () => Guard.check(body.customer.salutation).againstEmpty(),
-                () => Guard.check(body.customer.firstName).againstEmpty(),
-                () => Guard.check(body.customer.lastName).againstEmpty(),
+                () => Guard.check(body.customer.firstname).againstEmpty(),
+                () => Guard.check(body.customer.lastname).againstEmpty(),
                 () => Guard.check(body.customer.email).againstEmpty(),
                 () => Guard.check(body.agreed).againstNullOrUndefined(),
             ])

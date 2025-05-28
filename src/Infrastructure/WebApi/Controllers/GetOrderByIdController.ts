@@ -47,6 +47,7 @@ export class GetOrderByIdController implements WebApiController {
 
     private buildResponse(data: GetOrderByIdData): Order {
         const order = data.orders[0];
+        
         if (!order) {
             throw new Error("Order not found.");
         }
@@ -67,7 +68,7 @@ export class GetOrderByIdController implements WebApiController {
                     title: item.movie.title,
                     duration: item.movie.duration,
                     image: item.movie.poster,
-                    genres: item.movie.genre,
+                    genres: item.movie.genre ?? [],
                 },
                 seat: {
                     room: item.seat.room,

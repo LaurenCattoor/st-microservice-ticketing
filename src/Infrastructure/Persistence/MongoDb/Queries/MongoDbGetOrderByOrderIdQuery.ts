@@ -45,7 +45,7 @@ export class MongoDbGetOrderByOrderIdQuery implements GetOrderByIdQuery {
                             id: '$movieData.id',
                             title: '$movieData.title',
                             duration: '$movieData.duration',
-                            genres: '$movieData.genres', // let op: in jouw data heet het veld genre, niet genres!
+                            genres: '$movieData.genre', // let op: in jouw data heet het veld genre, niet genres!
                             poster: '$movieData.poster',
                         },
                     },

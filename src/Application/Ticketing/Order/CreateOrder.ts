@@ -41,20 +41,13 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
         }
         return await this._unitOfWork.do(async () => {
             const bookingId = BookingId.create(input.bookingId);
-            const optionalBooking = await this._bookingRepository.byId(bookingId);
+            const booking = (await this._bookingRepository.byId(bookingId))
+                .getOrThrow(`Booking with ID: ${input.bookingId} not found.`);
 
-            if (!optionalBooking) {
-                throw new Error(`Booking with ID: ${input.bookingId} not found.`);
-            }
 
-            const booking = optionalBooking.value;
-            const optionalMovie = await this._movieRepository.byId(MovieId.create(booking.movieId.toString()));
+            const movie = (await this._movieRepository.byId(MovieId.create(booking.movieId.toString())))
+                .getOrThrow(`Movie with ID: ${booking.movieId} not found.`);
 
-            if (!optionalMovie) {
-                throw new Error(`Movie with ID: ${booking.movieId} not found.`);
-            }
-
-            const movie = optionalMovie.value;
 
             const tickets = CreateTicketsFromBooking.create().execute(booking, movie);
 
@@ -73,13 +66,14 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
                 'Pending'
             );
 
+            console.log(order);
+
             await this._orderRepository.save(order);
             for (const ticket of tickets) {
                 await this._ticketRepository.save(ticket);
             }
 
-            return `Order created for booking ID: ${input.bookingId}`;
-        });
-    }
-
+                return order.id.toString();
+            });
+        }
 }
