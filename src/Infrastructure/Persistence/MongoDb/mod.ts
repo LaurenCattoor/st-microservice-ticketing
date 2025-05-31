@@ -2,8 +2,10 @@ export { MongoDbMovieRepository } from 'Howestprime.Ticketing/Infrastructure/Per
 export { MongoDbBookingRepository } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Repositories/MongoDbBookingRepository.ts';
 export { MongoDbOrderRepository } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Repositories/MongoDbOrderRepository.ts';
 export { MongoDbTicketRepository } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Repositories/MongoDbTicketRepository.ts';
+export { MongoDbPaymentRepository } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Repositories/MongoDbPaymentRepository.ts';
+export { PaymentDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/PaymentDocumentMapper.ts';
 export { OrderDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/OrderDocumentMapper.ts';
 export { TicketDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/TicketDocumentMapper.ts';
 export { BookingDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/BookingDocumentMapper.ts';
-export {MovieDocumentMapper} from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/MovieDocumentMapper.ts';
+export { MovieDocumentMapper } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Mappers/MovieDocumentMapper.ts';
 export { MongoDbGetOrderByOrderIdQuery } from 'Howestprime.Ticketing/Infrastructure/Persistence/MongoDb/Queries/MongoDbGetOrderByOrderIdQuery.ts';
