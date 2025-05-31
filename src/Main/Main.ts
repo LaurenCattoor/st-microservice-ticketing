@@ -7,6 +7,7 @@ import {
 import { Config } from 'Howestprime.Ticketing/Infrastructure/Shared/mod.ts';
 import { MessagingModule } from 'Howestprime.Ticketing/Main/Modules/Messaging/MessagingModule.ts';
 import { PersistenceModule } from 'Howestprime.Ticketing/Main/Modules/Persistence/PersistenceModule.ts';
+import { PaymentModule } from 'Howestprime.Ticketing/Main/Modules/Payment/PaymentModule.ts';
 import { WebApiModule } from 'Howestprime.Ticketing/Main/Modules/WebApi/WebApiModule.ts';
 
 class Main {
@@ -17,6 +18,7 @@ class Main {
 
         PersistenceModule.add(serviceCollection, config);
         WebApiModule.add(serviceCollection, config);
+        PaymentModule.add(serviceCollection);
         MessagingModule.add(serviceCollection, config);
 
         await WebApiModule.use(serviceProvider);

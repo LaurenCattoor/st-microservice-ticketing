@@ -46,6 +46,8 @@ export class PayOrder implements UseCase<PayOrderInput, PayOrderOutput> {
 
             const paymentResponse = await this._paymentService.pay(order.price);
 
+            console.log(paymentResponse.success)
+
             order.payOrder(paymentResponse.success)
 
             await this._orderRepository.save(order);
@@ -66,8 +68,8 @@ export class PayOrder implements UseCase<PayOrderInput, PayOrderOutput> {
 
             return {
                 confirmationMessage: paymentResponse.success
-                    ? `Payment successful for order ${order.id.value}.`
-                    : `Payment failed for order ${order.id.value}.`
+                    ? `Success`
+                    : `Failed`
             };
 
         });

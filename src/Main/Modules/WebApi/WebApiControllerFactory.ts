@@ -7,10 +7,10 @@ import {
 import { RouterContext } from '@oak/oak';
 
 import { ServiceProvider } from '@domaincrafters/di';
-import { BookingRepository, GetOrderByIdQuery, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { BookingRepository, GetOrderByIdQuery, MovieRepository, OrderRepository, PaymentRepository, PaymentService, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
-import { CreateOrderController, GetOrderByIdController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
-import { CreateOrder, GetOrderById } from 'Howestprime.Ticketing/Application/mod.ts';
+import { CreateOrderController, GetOrderByIdController, PayOrderController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
+import { CreateOrder, GetOrderById, PayOrder } from 'Howestprime.Ticketing/Application/mod.ts';
 
 export class WebApiControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;
@@ -29,6 +29,8 @@ export class WebApiControllerFactory implements ControllerFactory {
                 return await this.createCreateOrderController();
             case GetOrderByIdController.name:
                 return await this.createGetOrderByIdController();
+            case PayOrderController.name:
+                return await this.createPayOrderController();
 
             default:
                 throw new IllegalStateException(
@@ -57,6 +59,24 @@ export class WebApiControllerFactory implements ControllerFactory {
 
         return new CreateOrderController(
             createOrder
+        );
+    }
+
+    private async createPayOrderController() : Promise<PayOrderController> {
+        const unitOfWork: UnitOfWork = (await this._serviceProvider.getService<UnitOfWork>('mongoDbUnitOfWork')).value;
+        const paymentRepository = (await this._serviceProvider.getService<PaymentRepository>('mongoDbPaymentRepository')).value;
+        const orderRepository = (await this._serviceProvider.getService<OrderRepository>('mongoDbOrderRepository')).value;
+        const paymentService = (await this._serviceProvider.getService<PaymentService>('paymentService')).value;
+
+        const payOrder: PayOrder = new PayOrder(
+            paymentRepository,
+            orderRepository,
+            unitOfWork,
+            paymentService
+        );
+
+        return new PayOrderController(
+            payOrder
         );
     }
 
