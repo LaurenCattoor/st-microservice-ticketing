@@ -1,9 +1,7 @@
 import { Customer, Movie, MovieId, Order, OrderStatus, PaymentStatus, Seat, Ticket, TicketId } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { UUID } from '@domaincrafters/std';
-import { MockOrderRepository, MockUnitOfWork } from '../Shared/mod.ts';
-import { OnlinePaymentService } from 'Howestprime.Ticketing/Infrastructure/Payment/mod.ts';
+import { MockOrderRepository, MockPaymentService, MockUnitOfWork, MockPaymentRepository } from 'Howestprime.Ticketing/tests/Unit/Shared/mod.ts';
 import { PayOrder } from 'Howestprime.Ticketing/Application/mod.ts';
-import { MockPaymentRepository } from '../Shared/MockPaymentRepository.ts';
 import { assertEquals } from '@std/assert';
 
 Deno.test("PayOrder with valid input", async () => {
@@ -28,7 +26,7 @@ Deno.test("PayOrder with valid input", async () => {
 
     const PaymentRepository = new MockPaymentRepository();
     const UnitOfWork = new MockUnitOfWork();
-    const PaymentService = new OnlinePaymentService();
+    const PaymentService = new MockPaymentService();
 
     const input = {
         orderId: orderId.toString(),
