@@ -52,4 +52,14 @@ Deno.test("PayOrder with valid input", async () => {
         assertEquals(order.status, OrderStatus.Open);
     }
 
+    const savedPayment = PaymentRepository.getPaymentFromCall(0);
+
+
+    if (savedPayment) {
+        assertEquals(savedPayment.orderId.toString(), orderId.toString());
+        assertEquals(savedPayment.amount, 27);
+        assertEquals(savedPayment.paymentMethod, "CreditCard");
+
+    }
+
 });    

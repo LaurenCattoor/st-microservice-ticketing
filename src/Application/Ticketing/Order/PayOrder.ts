@@ -1,6 +1,6 @@
 import { UseCase } from '@domaincrafters/application';
 import { OrderRepository, PaymentRepository, PaymentService, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
-import { Order, OrderId, Payment, PaymentId, PaymentStatus } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Order, OrderId, OrderStatus, Payment, PaymentId, PaymentStatus } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { UUID } from '@domaincrafters/std';
 
 export interface PayOrderInput {
@@ -39,6 +39,10 @@ export class PayOrder implements UseCase<PayOrderInput, PayOrderOutput> {
 
             const order: Order = (await this._orderRepository.byId(orderId))
                 .getOrThrow(`Order with ID: ${input.orderId} not found.`);
+
+            if (order.status !== OrderStatus.Open) {
+                throw new Error(`Order with ID: ${input.orderId} is not open.`);
+            }
 
             const paymentResponse = await this._paymentService.pay(order.price);
 
