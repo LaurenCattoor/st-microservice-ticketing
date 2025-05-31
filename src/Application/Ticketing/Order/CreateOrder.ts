@@ -1,6 +1,6 @@
 import { UseCase } from '@domaincrafters/application';
 import { BookingRepository, MovieRepository, OrderRepository, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
-import { BookingId, Customer, MovieId, Order } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { BookingId, Customer, MovieId, Order, OrderStatus, PaymentStatus } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { CreateTicketsFromBooking } from 'Howestprime.Ticketing/Domain/Ticketing/CreateTicketsFromBooking.ts';
 import { UUID } from '@domaincrafters/std';
 
@@ -62,8 +62,8 @@ export class CreateOrder implements UseCase<CreateOrderInput, string> {
                 UUID.parse(input.bookingId),
                 customer,
                 tickets,
-                'Pending',
-                'Pending'
+                OrderStatus.Open,
+                PaymentStatus.Pending
             );
 
             console.log(order);

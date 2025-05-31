@@ -1,6 +1,7 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
 import { DomainException, Guard, UUID } from '@domaincrafters/std';
-import { Customer, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Customer, PaymentStatus, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+
 
 
 export class OrderId extends UUIDEntityId{
@@ -18,8 +19,8 @@ export class Order extends Entity{
     private readonly _customer: Customer; 
     private readonly _tickets: Ticket[] = [];
     private readonly _price : number;
-    private readonly _status: string;
-    private readonly _paymentStatus: string;
+    private  _status: OrderStatus;
+    private _paymentStatus: PaymentStatus;
 
 
     private constructor(
@@ -28,8 +29,8 @@ export class Order extends Entity{
         customer: Customer,
         tickets: Ticket[],
         price: number,
-        status: string,
-        paymentStatus: string
+        status: OrderStatus,
+        paymentStatus: PaymentStatus
     ) {
         super(id);
         this._bookingId = bookingId;
@@ -40,12 +41,12 @@ export class Order extends Entity{
         this._paymentStatus = paymentStatus;
     }
 
-        static create(
+    static create(
         bookingId: UUID,
         customer: Customer,
         tickets: Ticket[],
-        status: string,
-        paymentStatus: string
+        status: OrderStatus,
+        paymentStatus: PaymentStatus
     ): Order {
         const price = tickets.reduce((total, ticket) => total + ticket.price, 0);
     
@@ -99,11 +100,31 @@ export class Order extends Entity{
         return this._price;
     }
 
-    get status(): string {
+    get status(): OrderStatus {
         return this._status;
     }
 
-    get paymentStatus(): string {
+    get paymentStatus(): PaymentStatus {
         return this._paymentStatus;
     }
+
+    payOrder(success: boolean): void {
+        if (this._paymentStatus === PaymentStatus.Success) {
+            throw new DomainException('Order is already paid.');
+        }
+
+        if (success) {
+            this._paymentStatus = PaymentStatus.Success;
+            this._status = OrderStatus.Closed;
+
+        } else {
+            this._paymentStatus = PaymentStatus.Failed;
+        }
+
+    }
+}
+
+export enum OrderStatus {
+    Open = 'Open',
+    Closed = 'Closed',  
 }

@@ -5,6 +5,7 @@ export type { MovieRepository } from 'Howestprime.Ticketing/Domain/Ticketing/Mov
 export type { BookingRepository } from 'Howestprime.Ticketing/Domain/Ticketing/BookingRepository.ts';
 export type { OrderRepository } from 'Howestprime.Ticketing/Domain/Ticketing/OrderRepository.ts';   
 export type { TicketRepository } from 'Howestprime.Ticketing/Domain/Ticketing/TicketRepository.ts';
+export type { PaymentRepository } from 'Howestprime.Ticketing/Domain/Ticketing/PaymentRepository.ts';
 
 
 // -- QUERIES --

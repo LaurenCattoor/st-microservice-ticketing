@@ -1,6 +1,7 @@
 import { DomainException, UUID } from '@domaincrafters/std';
-import { Customer, Order, Seat, Ticket, MovieId, Movie, TicketId } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Customer, Order, Seat, Ticket, MovieId, Movie, TicketId, OrderStatus, PaymentStatus } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { assertEquals, assertThrows} from '@std/assert';
+
 
 Deno.test("Creating an order with valid data", () => {
     const bookingId = UUID.create();
@@ -11,14 +12,14 @@ Deno.test("Creating an order with valid data", () => {
     const date = new Date();
     const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
 
-    const order = Order.create(bookingId, customer, items, "Open", "Pending");
+    const order = Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
 
     assertEquals(order.bookingId, bookingId);
     assertEquals(order.customer, customer);
     assertEquals(order.tickets, items);
     assertEquals(order.price, 20);
-    assertEquals(order.status, "Open");
-    assertEquals(order.paymentStatus, "Pending");
+    assertEquals(order.status, OrderStatus.Open);
+    assertEquals(order.paymentStatus, PaymentStatus.Pending);
 });
 
 Deno.test("Creating an order with null bookingId", () => {
@@ -31,7 +32,7 @@ Deno.test("Creating an order with null bookingId", () => {
     const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
 
     assertThrows(() => {
-        Order.create(bookingId, customer, items, "Open", "Pending");
+        Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
     }, DomainException);
 });
 
@@ -44,7 +45,7 @@ Deno.test("Creating an order with empty customer", () => {
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date), Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 2), date)];
 
     assertThrows(() => {
-        Order.create(bookingId, customer, items, "Open", "Pending");
+        Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
     }, DomainException);
 });
 
@@ -56,8 +57,8 @@ Deno.test("Creating an order with invalid status", () => {
     const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date), Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 2), date)];
-    const status = "";
-    const paymentStatus = "Pending";
+    const status = undefined as unknown as OrderStatus;
+    const paymentStatus = PaymentStatus.Pending;
 
     assertThrows(() => {
         Order.create(bookingId, customer, items, status, paymentStatus);
@@ -71,9 +72,8 @@ Deno.test("Creating an order with invalid payment status", () => {
     const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date), Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 2), date)];
-    const status = "Open";
-    const paymentStatus = "";
-    
+    const status = OrderStatus.Open;
+    const paymentStatus = undefined as unknown as PaymentStatus;
 
     assertThrows(() => {
         Order.create(bookingId, customer, items, status, paymentStatus);
@@ -90,7 +90,7 @@ Deno.test("Creating an order with null customer", () => {
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date)];
 
     assertThrows(() => {
-        Order.create(bookingId, customer, items, "Open", "Pending");
+        Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
     }, DomainException, "customer cannot be null or undefined");
 });
 
@@ -103,7 +103,7 @@ Deno.test("Creating an order with null bookingId", () => {
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date)];
 
     assertThrows(() => {
-        Order.create(bookingId, customer, items, "Open", "Pending");
+        Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
     }, DomainException, "bookingId cannot be null or undefined");
 });
 
@@ -112,7 +112,7 @@ Deno.test("Creating an order with empty tickets", () => {
     const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@howest.be");
 
     assertThrows(() => {
-        Order.create(bookingId, customer, [], "Open", "Pending");
+        Order.create(bookingId, customer, [], OrderStatus.Open, PaymentStatus.Pending);
     }, DomainException, "tickets cannot be empty");
 });
 
@@ -123,12 +123,12 @@ Deno.test("Creating an order with empty status", () => {
     const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date)];
-    const status = "";
-    const paymentStatus = "Pending";
+    const status = undefined as unknown as OrderStatus;
+    const paymentStatus = PaymentStatus.Pending;
 
     assertThrows(() => {
         Order.create(bookingId, customer, items, status, paymentStatus);
-    }, DomainException, "status cannot be empty");
+    }, DomainException, "status cannot be null or undefined. Actual value: undefined.");
 });
 
 Deno.test("Creating an order with empty payment status", () => {
@@ -138,10 +138,68 @@ Deno.test("Creating an order with empty payment status", () => {
     const movie = Movie.create(movieId,"Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
     const date = new Date();
     const items = [Ticket.create(TicketId.create(), 10, movie, Seat.create("Room 1", 1), date)];
-    const status = "Open";
-    const paymentStatus = "";
+    const status = OrderStatus.Open;
+    const paymentStatus = undefined as unknown as PaymentStatus;
 
     assertThrows(() => {
         Order.create(bookingId, customer, items, status, paymentStatus);
-    }, DomainException, "paymentStatus cannot be empty");
+    }, DomainException, "paymentStatus cannot be null or undefined. Actual value: undefined.");
+});
+
+Deno.test("Pay a successful order", () => {
+    const bookingId = UUID.create();
+    const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@Howest.be");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const ticketId = TicketId.create();
+    const date = new Date();
+    const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
+
+    const order = Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
+    order.payOrder(true);
+
+    assertEquals(order.bookingId, bookingId);
+    assertEquals(order.customer, customer);
+    assertEquals(order.tickets, items);
+    assertEquals(order.price, 20);
+    assertEquals(order.status, OrderStatus.Closed);
+    assertEquals(order.paymentStatus, PaymentStatus.Success);
+});
+
+
+Deno.test("Pay an already paid order", () => {
+    const bookingId = UUID.create();
+    const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@Howest.be");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const ticketId = TicketId.create();
+    const date = new Date();
+    const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
+
+    const order = Order.create(bookingId, customer, items, OrderStatus.Closed, PaymentStatus.Success);
+    
+    assertThrows(() => {
+        order.payOrder(true);  
+    }
+    , DomainException, 'Order is already paid.');
+});
+
+Deno.test("Pay an order with failed payment", () => {
+    const bookingId = UUID.create();
+    const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@Howest.be");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const ticketId = TicketId.create();
+    const date = new Date();
+    const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
+
+    const order = Order.create(bookingId, customer, items, OrderStatus.Open, PaymentStatus.Pending);
+    order.payOrder(false);
+
+    assertEquals(order.bookingId, bookingId);
+    assertEquals(order.customer, customer);
+    assertEquals(order.tickets, items);
+    assertEquals(order.price, 20);
+    assertEquals(order.status, OrderStatus.Open);
+    assertEquals(order.paymentStatus, PaymentStatus.Failed);
 });

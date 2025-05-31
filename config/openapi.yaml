@@ -301,10 +301,6 @@ components:
           description: CVV code of the credit card
           minLength: 3
           maxLength: 4
-        amount:
-          type: number
-          description: Amount to be paid
-          minimum: 0
     ErrorResponse:
       type: object
       properties:
@@ -362,21 +358,18 @@ components:
         cardNumber: "4111111111111111"
         expiryDate: "12/23"
         cvv: "123"
-        amount: 10.0
     PaymentRequestExample2:
       value:
         paymentMethod: "Bank Transfer"
         cardNumber: "4222222222222222"
         expiryDate: "11/24"
         cvv: "456"
-        amount: 20.0
     PaymentRequestExample3:
       value:
         paymentMethod: "Credit Card"
         cardNumber: "4333333333333333"
         expiryDate: "10/25"
         cvv: "789"
-        amount: 15.0
 
     CreateOrderExample1:
       value:

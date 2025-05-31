@@ -3,7 +3,7 @@ export { CreateTicketsFromBooking } from 'Howestprime.Ticketing/Domain/Ticketing
 export { Movie, MovieId } from 'Howestprime.Ticketing/Domain/Ticketing/Movie.ts';
 export { Seat } from 'Howestprime.Ticketing/Domain/Ticketing/Seat.ts';
 export { Ticket, TicketId } from 'Howestprime.Ticketing/Domain/Ticketing/Ticket.ts';
-export { Order, OrderId } from 'Howestprime.Ticketing/Domain/Ticketing/Order.ts';
+export { Order, OrderId, OrderStatus } from 'Howestprime.Ticketing/Domain/Ticketing/Order.ts';
 export { Customer } from 'Howestprime.Ticketing/Domain/Ticketing/Customer.ts';
 export { Booking, BookingId } from 'Howestprime.Ticketing/Domain/Ticketing/Booking.ts';
-export { Payment } from 'Howestprime.Ticketing/Domain/Ticketing/Payment.ts';
+export { PaymentId, Payment , PaymentStatus } from 'Howestprime.Ticketing/Domain/Ticketing/Payment.ts';

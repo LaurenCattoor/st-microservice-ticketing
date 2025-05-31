@@ -1,6 +1,17 @@
 import { Guard, UUID } from '@domaincrafters/std';
+import { Entity, UUIDEntityId } from '@domaincrafters/domain';
 
-export class Payment {
+export class PaymentId extends UUIDEntityId{
+    private constructor(id?: string) {
+        super(id);
+    }
+
+    static create(id?: string): PaymentId {
+        return new PaymentId(id);
+    }
+}
+
+export class Payment extends Entity {
     private readonly _paymentMethod: string;
     private readonly _cardNumber: string;
     private readonly _expiryDate: string;
@@ -8,9 +19,10 @@ export class Payment {
     private readonly _orderId: UUID;
     private readonly _bookingId: UUID;
     private readonly _amount: number;
-    private readonly _status: string;
+    private readonly _status: PaymentStatus;
 
     private constructor(
+        id: PaymentId,
         paymentMethod: string,
         cardNumber: string,
         expiryDate: string,
@@ -18,8 +30,9 @@ export class Payment {
         orderId: UUID,
         bookingId: UUID,
         amount: number,
-        status: string
+        status: PaymentStatus
     ) {
+        super(id);
         this._paymentMethod = paymentMethod;
         this._cardNumber = cardNumber;
         this._expiryDate = expiryDate;
@@ -31,6 +44,7 @@ export class Payment {
     }
 
     static create(
+        id: PaymentId,
         paymentMethod: string,
         cardNumber: string,
         expiryDate: string,
@@ -38,9 +52,9 @@ export class Payment {
         orderId: UUID,
         bookingId: UUID,
         amount: number,
-        status: string
+        status: PaymentStatus
     ): Payment {
-        const payment = new Payment(paymentMethod, cardNumber, expiryDate, cvv, orderId, bookingId, amount, status);
+        const payment = new Payment(id, paymentMethod, cardNumber, expiryDate, cvv, orderId, bookingId, amount, status);
         payment.validateState();
 
         return payment;
@@ -109,7 +123,13 @@ export class Payment {
         return this._amount;
     }
     get status(): string {
-        return this._status;
+        return this._status.toString();
     }
 
+}
+
+export enum PaymentStatus {
+    Pending = 'Pending',
+    Success = 'Success',
+    Failed = 'Failed',
 }
