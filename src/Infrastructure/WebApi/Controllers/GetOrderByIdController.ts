@@ -56,8 +56,8 @@ export class GetOrderByIdController implements WebApiController {
             bookingId: order.bookingId.toString(),
             customer: {
                 salutation: order.customer.salutation,
-                firstName: order.customer.firstName,
-                lastName: order.customer.lastName,
+                firstname: order.customer.firstName,
+                lastname: order.customer.lastName,
                 email: order.customer.email,
             },
             items: (order.tickets ?? []).map((item) => ({

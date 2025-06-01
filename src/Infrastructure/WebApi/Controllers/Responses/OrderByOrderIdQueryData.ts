@@ -9,8 +9,8 @@ export interface Order {
 
 export interface Customer {
     salutation: string;
-    firstName: string;
-    lastName: string;
+    firstname: string;
+    lastname: string;
     email: string;
 }
 
