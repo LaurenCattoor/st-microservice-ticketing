@@ -77,6 +77,18 @@ channels:
           type: topic
           routingKey: howestprime.ticketing.PaymentFailed
 
+  howestprime.ticketing.TicketsReleased:
+    messages:
+      TicketsReleased:
+        $ref: '#/components/messages/TicketsReleased'
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: howestprime
+          type: topic
+          routingKey: howestprime.ticketing.TicketsReleased        
+
 operations:
   SaveMovieWhenMovieRegistered:
     action: receive
@@ -128,6 +140,16 @@ operations:
     messages:
       - $ref: '#/channels/howestprime.ticketing.PaymentFailed/messages/PaymentFailed'
 
+  TicketsReleased:
+    action: send
+    channel:
+      $ref: '#/channels/howestprime.ticketing.TicketsReleased'
+    description: |
+      This operation is triggered when tickets are released.
+      It sends a message to the ticketing system to notify about the released tickets.
+    messages:
+      - $ref: '#/channels/howestprime.ticketing.TicketsReleased/messages/TicketsReleased'    
+
 components:
   messages:
     MovieRegistered:
@@ -171,6 +193,15 @@ components:
       contentType: application/json
       payload:
         $ref: '#/components/schemas/PaymentPayload'
+
+    TicketsReleased:
+      name: TicketsReleased
+      title: Tickets released
+      summary: |
+        This message is sent when tickets are released.
+      contentType: application/json
+      payload:
+        $ref: '#/components/schemas/TicketsReleasedPayload'    
 
   schemas:
     MovieRegisteredPayload:
@@ -279,3 +310,79 @@ components:
         - paymentId
         - orderId
         - bookingId
+
+    TicketsReleasedPayload:
+       type: object
+       properties:
+        orderId:
+          type: string
+          description: Id of the order.
+        bookingId:
+          type: string
+          description: Id of the booking.
+        customer:
+          type: object
+          properties:
+            id:
+              type: string
+              description: Id of the customer.
+            firstname:
+              type: string
+              description: Name of the customer.
+            lastname:
+              type: string
+              description: Last name of the customer.  
+            email:
+              type: string
+              format: email
+              description: Email of the customer.  
+        movie: 
+          type: object
+          properties:
+            id:
+              type: string
+              description: Id of the movie.
+            title:
+              type: string
+              description: Title of the movie.
+            duration:
+              type: number
+              description: Duration of the movie in minutes.
+            genres:
+              type: array
+              items:
+                type: string
+              description: List of genres for the movie.
+            posterUrl:
+              type: string
+              description: Poster of the movie.
+          required:
+            - id
+            - title
+            - duration
+            - genres
+            - posterUrl
+        tickets:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Id of the ticket.
+              price:
+                type: number
+                description: Price of the ticket.  
+              seat:
+                type: object
+                properties:
+                  room:
+                    type: string
+                    description: Room where the seat is located.
+                  seatNumber:
+                    type: integer
+                    description: Seat number in the row.
+              date:
+                type: string
+                format: date-time
+                description: Date and time of the event.      
