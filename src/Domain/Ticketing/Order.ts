@@ -121,8 +121,7 @@ export class Order extends Entity{
 
         } else {
             this._paymentStatus = PaymentStatus.Failed;
-            DomainEventPublisher.instance().publish(PaymentFailed.create(this._bookingId, 'PaymentFailed')
-            );
+            DomainEventPublisher.instance().publish(PaymentFailed.create(this.id.toString(), this._bookingId, 'PaymentFailed'));
         }
 
     }
@@ -135,9 +134,18 @@ export class Order extends Entity{
         DomainEventPublisher.instance().publish(TicketsReleased.create(this.id.toString(),this._customer, movie , this._tickets));
 
     }
+
+    cancelOrder(): void {
+        if (this._status === OrderStatus.Closed) {
+            throw new DomainException('Cannot cancel a closed order.');
+        }
+
+        this._status = OrderStatus.Cancelled;
+    }
 }
 
 export enum OrderStatus {
     Open = 'Open',
     Closed = 'Closed',  
+    Cancelled = 'Cancelled',
 }

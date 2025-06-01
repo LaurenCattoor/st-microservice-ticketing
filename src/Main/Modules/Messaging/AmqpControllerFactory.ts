@@ -6,9 +6,9 @@ import {
     AmqpController,
     ControllerFactory,
 } from 'Howestprime.Ticketing/Infrastructure/Messaging/LavinMQ/Shared/mod.ts';
-import { SaveMovieController, SaveOpenedBookingController } from 'Howestprime.Ticketing/Infrastructure/Messaging/LavinMQ/mod.ts';
-import { SaveMovie, SaveOpenedBooking } from 'Howestprime.Ticketing/Application/mod.ts';
-import { BookingRepository, MovieRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
+import { CancelOrderController, SaveMovieController, SaveOpenedBookingController } from 'Howestprime.Ticketing/Infrastructure/Messaging/LavinMQ/mod.ts';
+import { CancelOrder, SaveMovie, SaveOpenedBooking } from 'Howestprime.Ticketing/Application/mod.ts';
+import { BookingRepository, MovieRepository, OrderRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
 export class AmqpControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;
@@ -20,12 +20,17 @@ export class AmqpControllerFactory implements ControllerFactory {
     async create(consumerContext: ConsumerContext): Promise<AmqpController<unknown>> {
         const operationId: string = consumerContext.operationId;
 
+        console.log(`[AMQP] Ontvangen operationId: ${operationId}`);
+
         switch (operationId) {
             case 'SaveMovieWhenMovieRegistered':
                 return await this.createSaveMovieController();
 
             case 'SaveBookingWhenBookingOpened':
                 return await this.createSaveOpenedBookingController();
+
+            case 'CancelWhenPaymentFailed':
+                return await this.createCancelOrderController();    
 
             default:
                 throw new IllegalStateException(`OperationID ${operationId} not found`);
@@ -61,6 +66,21 @@ export class AmqpControllerFactory implements ControllerFactory {
         return new SaveOpenedBookingController(
             saveOpenedBooking
         )
+    }
+
+    private async createCancelOrderController(): Promise<AmqpController<unknown>> {
+        const orderRepository = (await this._serviceProvider.getService<OrderRepository>('mongoDbOrderRepository'))
+            .getOrThrow();
+        const unitOfWork = (await this._serviceProvider.getService<UnitOfWork>('mongoDbUnitOfWork')).value;
+
+        const cancelOrder = new CancelOrder(
+            orderRepository,
+            unitOfWork
+        );
+
+        return new CancelOrderController(
+            cancelOrder
+        );
     }
 
 

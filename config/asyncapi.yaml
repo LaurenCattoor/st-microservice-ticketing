@@ -140,6 +140,16 @@ operations:
     messages:
       - $ref: '#/channels/howestprime.ticketing.PaymentFailed/messages/PaymentFailed'
 
+  CancelWhenPaymentFailed:
+    action: receive
+    channel:
+      $ref: '#/channels/howestprime.ticketing.PaymentFailed'
+    description: |
+      This operation is triggered when a payment fails.
+      It cancels the booking and releases the tickets.
+    messages:
+      - $ref: '#/channels/howestprime.ticketing.PaymentFailed/messages/PaymentFailed'
+      
   TicketsReleased:
     action: send
     channel:
