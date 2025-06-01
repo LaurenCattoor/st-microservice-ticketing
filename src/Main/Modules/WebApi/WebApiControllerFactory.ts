@@ -9,8 +9,8 @@ import { RouterContext } from '@oak/oak';
 import { ServiceProvider } from '@domaincrafters/di';
 import { BookingRepository, GetOrderByIdQuery, MovieRepository, OrderRepository, PaymentRepository, PaymentService, TicketRepository, UnitOfWork } from 'Howestprime.Ticketing/Application/Contracts/mod.ts';
 
-import { CreateOrderController, GetOrderByIdController, PayOrderController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
-import { CreateOrder, GetOrderById, PayOrder } from 'Howestprime.Ticketing/Application/mod.ts';
+import { CreateOrderController, GetOrderByIdController, PayOrderController, ReleaseTicketsController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
+import { CreateOrder, GetOrderById, PayOrder, ReleaseTickets } from 'Howestprime.Ticketing/Application/mod.ts';
 
 export class WebApiControllerFactory implements ControllerFactory {
     private readonly _serviceProvider: ServiceProvider;
@@ -31,6 +31,8 @@ export class WebApiControllerFactory implements ControllerFactory {
                 return await this.createGetOrderByIdController();
             case PayOrderController.name:
                 return await this.createPayOrderController();
+            case ReleaseTicketsController.name:
+                return await this.createReleaseTicketsController();  
 
             default:
                 throw new IllegalStateException(
@@ -90,6 +92,22 @@ export class WebApiControllerFactory implements ControllerFactory {
         
         return new GetOrderByIdController(
             getOrderById
+        );
+    }
+
+    private async createReleaseTicketsController() : Promise<ReleaseTicketsController> {
+        const orderRepository = (await this._serviceProvider.getService<OrderRepository>('mongoDbOrderRepository')).value;
+        const movieRepository = (await this._serviceProvider.getService<MovieRepository>('mongoDbMovieRepository')).value;
+        const unitOfWork: UnitOfWork = (await this._serviceProvider.getService<UnitOfWork>('mongoDbUnitOfWork')).value;
+
+        const releaseTickets: ReleaseTickets = new ReleaseTickets(
+            orderRepository,
+            unitOfWork,
+            movieRepository
+        );
+
+        return new ReleaseTicketsController(
+            releaseTickets
         );
     }
 }

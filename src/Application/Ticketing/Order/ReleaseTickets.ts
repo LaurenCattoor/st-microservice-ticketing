@@ -1,12 +1,13 @@
 import { UseCase } from '@domaincrafters/application';
-import { MovieRepository, OrderRepository, UnitOfWork } from '../../Contracts/mod.ts';
+import { MovieRepository, OrderData, OrderRepository, UnitOfWork } from '../../Contracts/mod.ts';
 import { MovieId, OrderId } from '../../../Domain/mod.ts';
+import { UUID } from '@domaincrafters/std';
 
 export interface ReleaseTicketsInput {
     orderId: string;
 }
 
-export class ReleaseTickets implements UseCase<ReleaseTicketsInput, void> {
+export class ReleaseTickets implements UseCase<ReleaseTicketsInput, OrderData> {
     private readonly _orderRepository: OrderRepository;
     private readonly _movieRepository: MovieRepository;
     private readonly _unitOfWork: UnitOfWork;
@@ -17,7 +18,7 @@ export class ReleaseTickets implements UseCase<ReleaseTicketsInput, void> {
         this._movieRepository = movieRepository;
     }
 
-    async execute(input: ReleaseTicketsInput): Promise<void> {
+    async execute(input: ReleaseTicketsInput): Promise<OrderData> {
         return await this._unitOfWork.do(async () => {
             const orderId = OrderId.create(input.orderId);
             const order = (await this._orderRepository.byId(orderId))
@@ -36,6 +37,25 @@ export class ReleaseTickets implements UseCase<ReleaseTicketsInput, void> {
 
             order.releaseTickets(movie);
             await this._orderRepository.save(order);
+
+            
+            const orderData: OrderData = {
+                id: UUID.parse(order.id.toString()),
+                bookingId: UUID.parse(order.bookingId.toString()),
+                customer: order.customer,
+                tickets: order.tickets.map(ticket => ({
+                    id: UUID.parse(ticket.id.toString()),
+                    movieId: UUID.parse(ticket.movie.id.toString()),
+                    seat: ticket.seat,
+                    price: ticket.price,
+                    movie: ticket.movie,
+                    date: ticket.date,
+                    type: ticket.price === 12 ? 'Standard' : 'Discounted',
+                })),
+                price: order.price
+            };
+
+            return orderData;
         });
     }
 }

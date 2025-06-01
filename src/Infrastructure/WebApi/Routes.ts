@@ -1,7 +1,8 @@
 import { RouterBuilder } from 'Howestprime.Ticketing/Infrastructure/WebApi/Shared/mod.ts';
 
 import { Router } from '@oak/oak';
-import { CreateOrderController, GetOrderByIdController, PayOrderController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
+import { CreateOrderController, GetOrderByIdController, PayOrderController, ReleaseTicketsController } from 'Howestprime.Ticketing/Infrastructure/WebApi/mod.ts';
+
 
 
 
@@ -12,6 +13,7 @@ export class Routes {
             .mapPost(CreateOrderController.name, '/api/orders' )
             .mapGet(GetOrderByIdController.name, '/api/orders/:orderId')
             .mapPost(PayOrderController.name, '/api/orders/:orderId/payments')
+            .mapGet(ReleaseTicketsController.name, '/api/orders/:orderId')
             
             .build();
     }
