@@ -12,6 +12,7 @@ export class Routes {
             .mapPost(CreateOrderController.name, '/api/orders' )
             .mapGet(GetOrderByIdController.name, '/api/orders/:orderId')
             .mapPost(PayOrderController.name, '/api/orders/:orderId/payments')
+            
             .build();
     }
 }

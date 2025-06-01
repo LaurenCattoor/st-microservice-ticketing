@@ -203,3 +203,19 @@ Deno.test("Pay an order with failed payment", () => {
     assertEquals(order.status, OrderStatus.Open);
     assertEquals(order.paymentStatus, PaymentStatus.Failed);
 });
+
+Deno.test("Release tickets for a closed order", () => {
+    const bookingId = UUID.create();
+    const customer = Customer.create("Mr.", "John", "Doe", "John.Doe@Howest.be");
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Movie Title", 120, ["Action", "Drama"], "https://example.com/poster.jpg");
+    const ticketId = TicketId.create();
+    const date = new Date();
+    const items = [Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 1), date), Ticket.create(ticketId, 10, movie, Seat.create("Room 1", 2), date)];
+
+    const order = Order.create(bookingId, customer, items, OrderStatus.Closed, PaymentStatus.Success);
+    assertThrows(() => {
+        order.releaseTickets(movie);
+    }, DomainException, 'Cannot release tickets for a closed order.');
+}
+);

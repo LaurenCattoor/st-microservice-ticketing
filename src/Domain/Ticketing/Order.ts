@@ -1,6 +1,6 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
 import { DomainException, Guard, UUID } from '@domaincrafters/std';
-import { Customer, PaymentFailed, PaymentStatus, PaymentSuccess, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Customer, Movie, PaymentFailed, PaymentStatus, PaymentSuccess, Ticket, TicketsReleased } from 'Howestprime.Ticketing/Domain/mod.ts';
 import { DomainEventPublisher } from '../Shared/mod.ts';
 
 
@@ -124,6 +124,15 @@ export class Order extends Entity{
             DomainEventPublisher.instance().publish(PaymentFailed.create(this._bookingId, 'PaymentFailed')
             );
         }
+
+    }
+
+    releaseTickets(movie: Movie): void {
+        if (this._status === OrderStatus.Closed ) {
+            throw new DomainException('Cannot release tickets for a closed order.');
+        }
+
+        DomainEventPublisher.instance().publish(TicketsReleased.create(this.id.toString(),this._customer, movie , this._tickets));
 
     }
 }

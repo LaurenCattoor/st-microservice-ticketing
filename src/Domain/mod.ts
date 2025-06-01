@@ -9,4 +9,5 @@ export { Booking, BookingId } from 'Howestprime.Ticketing/Domain/Ticketing/Booki
 export { PaymentId, Payment , PaymentStatus } from 'Howestprime.Ticketing/Domain/Ticketing/Payment.ts';
 export { PaymentSuccess } from './Ticketing/PaymentSuccess.ts';
 export { PaymentFailed } from './Ticketing/PaymentFailed.ts';
+export { TicketsReleased } from './Ticketing/TicketsReleased.ts';
 export { TicketingDomainEvent } from 'Howestprime.Ticketing/Domain/TicketingDomainEvent.ts';  
