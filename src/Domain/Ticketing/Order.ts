@@ -1,6 +1,7 @@
 import { Entity, UUIDEntityId } from '@domaincrafters/domain';
 import { DomainException, Guard, UUID } from '@domaincrafters/std';
-import { Customer, PaymentStatus, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { Customer, PaymentFailed, PaymentStatus, PaymentSuccess, Ticket } from 'Howestprime.Ticketing/Domain/mod.ts';
+import { DomainEventPublisher } from '../Shared/mod.ts';
 
 
 
@@ -116,9 +117,12 @@ export class Order extends Entity{
         if (success) {
             this._paymentStatus = PaymentStatus.Success;
             this._status = OrderStatus.Closed;
+            DomainEventPublisher.instance().publish(PaymentSuccess.create(this._bookingId, 'PaymentSuccess'));
 
         } else {
             this._paymentStatus = PaymentStatus.Failed;
+            DomainEventPublisher.instance().publish(PaymentFailed.create(this._bookingId, 'PaymentFailed')
+            );
         }
 
     }
