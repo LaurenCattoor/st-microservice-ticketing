@@ -1,6 +1,7 @@
 import {
     ClientSession,
     Collection,
+    CreateCollectionOptions,
     DeleteResult,
     Document,
     Filter,
@@ -139,4 +140,25 @@ export class MongoDbClient {
         return this.collection(_collectionName).aggregate(pipeline, { session: this._session })
             .toArray();
     }
+
+        async createCollection(collectionName: string): Promise<void> {
+        const dbName: string = this._client.options.dbName;
+        const db = this._client.db(dbName);
+        
+        try {
+            const collections = await db.listCollections({ name: collectionName }).toArray();
+            if (collections.length === 0) {
+                console.log(`Creating collection ${collectionName} in database ${dbName}`);
+                
+                const createOptions: CreateCollectionOptions = {};
+                await db.createCollection(collectionName, createOptions);
+                console.log(`Collection ${collectionName} created successfully`);
+            } else {
+                console.log(`Collection ${collectionName} already exists`);
+            }
+        } catch (error) {
+            throw this.convertErrorToIllegalStateException(error, `Failed to create collection ${collectionName}`);
+        }
+    }
+
 }

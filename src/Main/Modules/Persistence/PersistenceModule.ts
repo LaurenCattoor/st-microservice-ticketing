@@ -20,6 +20,9 @@ export class PersistenceModule {
                     .getOrThrow("MongoDB Client not found");
 
                 const movieDocumentMapper = new MovieDocumentMapper();    
+
+                await mongoDbClient.createCollection('movies');
+
                 return new MongoDbMovieRepository(
                     mongoDbClient,
                     movieDocumentMapper
@@ -34,7 +37,10 @@ export class PersistenceModule {
                 const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
                     .getOrThrow("MongoDB Client not found");
 
-                const bookingDocumentMapper = new BookingDocumentMapper();    
+                const bookingDocumentMapper = new BookingDocumentMapper();   
+                
+                await mongoDbClient.createCollection('bookings');
+                
                 return new MongoDbBookingRepository(
                     mongoDbClient,
                     bookingDocumentMapper
@@ -49,7 +55,10 @@ export class PersistenceModule {
                 const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
                     .getOrThrow("MongoDB Client not found");
 
-                const orderDocumentMapper = new OrderDocumentMapper();    
+                const orderDocumentMapper = new OrderDocumentMapper(); 
+                
+                await mongoDbClient.createCollection('orders');
+
                 return new MongoDbOrderRepository(
                     mongoDbClient,
                     orderDocumentMapper
@@ -65,6 +74,9 @@ export class PersistenceModule {
                     .getOrThrow("MongoDB Client not found");
 
                 const ticketDocumentMapper = new TicketDocumentMapper();    
+
+                await mongoDbClient.createCollection('tickets');
+
                 return new MongoDbTicketRepository(
                     mongoDbClient,
                     ticketDocumentMapper
@@ -79,7 +91,10 @@ export class PersistenceModule {
                 const mongoDbClient =  (await serviceProvider.getService<MongoDbClient>('mongoDbClient'))
                     .getOrThrow("MongoDB Client not found");
 
-                const paymentDocumentMapper = new PaymentDocumentMapper();    
+                const paymentDocumentMapper = new PaymentDocumentMapper(); 
+                
+                await mongoDbClient.createCollection('payments');
+                
                 return new MongoDbPaymentRepository(
                     mongoDbClient,
                     paymentDocumentMapper
@@ -96,5 +111,6 @@ export class PersistenceModule {
                 return new MongoDbGetOrderByOrderIdQuery(mongoDbClient);
             },
         );
+
     }
 }
