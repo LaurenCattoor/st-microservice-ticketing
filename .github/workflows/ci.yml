@@ -95,7 +95,7 @@ jobs:
         id: push
         uses: docker/build-push-action@v4
         with:
-          file: ../../config/Dockerfile
+          file: ../config/Dockerfile
           push: true
           tags: ${{ vars.AZ_CONTAINER_REGISTRY }}/ticketing:latest
 
