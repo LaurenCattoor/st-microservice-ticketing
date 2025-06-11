@@ -144,7 +144,7 @@ jobs:
           "WEBAPI_HOST=${{vars.HOWESTPRIME_TICKETING_P_WEBAPI_HOST}}" \
 
           az containerapp ingress enable \
-          --name ${{ env.AZ_CONTAINER_NAME }} \
+          --name ticketing \
           --resource-group ${{ vars.AZ_RESOURCE_GROUP }} \
           --type external \
           --target-port 8000
