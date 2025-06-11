@@ -97,7 +97,7 @@ jobs:
         with:
           file: ../../config/Dockerfile
           push: true
-          tags: ${{ vars.AZ_CONTAINER_REGISTRY }}/${{ env.AZ_CONTAINER_NAME }}:latest
+          tags: ${{ vars.AZ_CONTAINER_REGISTRY }}/${{ env.AZ_CONTAINER_ENVIRONMENT }}:latest
 
   deploy:
     runs-on: ubuntu-latest
