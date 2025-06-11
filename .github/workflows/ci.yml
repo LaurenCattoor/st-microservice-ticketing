@@ -114,10 +114,10 @@ jobs:
       - name: Deploy to Azure Container Apps
         run: |
           az containerapp create \
-          --name ${{ env.AZ_CONTAINER_NAME }} \
+          --name ticketing \
           --resource-group ${{ vars.AZ_RESOURCE_GROUP }} \
           --environment ${{ vars.AZ_CONTAINER_ENVIRONMENT }} \
-          --image ${{ vars.AZ_CONTAINER_REGISTRY }}/${{ env.AZ_CONTAINER_NAME }}:${{env.CONTAINER_VERSION_TAG}} \
+          --image ${{ vars.AZ_CONTAINER_REGISTRY }}/ticketing:latest \
           --registry-server ${{ vars.AZ_CONTAINER_REGISTRY }} \
           --registry-username ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }} \
           --registry-password ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL_PASSWORD }} \
