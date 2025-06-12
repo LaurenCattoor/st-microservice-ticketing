@@ -14,7 +14,7 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
             MovieId.create(document._id),
             document.title,
             document.duration,
-            document.genres,
+            document.genre,
             document.poster,
         );
 
