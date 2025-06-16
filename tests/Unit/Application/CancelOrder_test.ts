@@ -2,7 +2,7 @@ import { Customer, Movie, MovieId, Order, OrderStatus, PaymentStatus, Seat, Tick
 import { UUID } from '@domaincrafters/std';
 import { MockOrderRepository, MockUnitOfWork } from '../Shared/mod.ts';
 import { CancelOrder } from 'Howestprime.Ticketing/Application/mod.ts';
-import { assertEquals } from '@std/assert';
+import { assertEquals, assertRejects } from '@std/assert';
 
 Deno.test("CancelOrder", async () => {
     const bookingId = UUID.create();
@@ -40,3 +40,37 @@ Deno.test("CancelOrder", async () => {
 
         assertEquals(order.status, OrderStatus.Cancelled);
 });        
+
+Deno.test("CancelOrder throws if order is not open", async () => {
+    const bookingId = UUID.create();
+    const customer = Customer.create("Mr.", "Jane", "Smith", "jane.smith@example.com");
+    const ticketId = TicketId.create();
+    const movieId = MovieId.create();
+    const movie = Movie.create(movieId, "Blocked Movie", 90, ["Drama"], "poster.jpg");
+    const seat = Seat.create("Room 2", 5);
+    const date = new Date('2025-07-01T18:00:00Z');
+    const ticket = Ticket.create(ticketId, 10, movie, seat, date);
+    
+    const status = OrderStatus.Closed;
+    const paymentStatus = PaymentStatus.Success;
+
+    const order = Order.create(bookingId, customer, [ticket], status, paymentStatus);
+    const orderId = order.id;
+
+    const OrderRepository = new MockOrderRepository();
+    OrderRepository.setByIdResult(order);
+
+    const UnitOfWork = new MockUnitOfWork();
+
+    const input = {
+        orderId: orderId.toString(),
+    };
+
+    const usecase = new CancelOrder(OrderRepository, UnitOfWork);
+
+    await assertRejects(
+        () => usecase.execute(input),
+        Error,
+        `Order with ID: ${orderId.toString()} is not open.`
+    );
+});
