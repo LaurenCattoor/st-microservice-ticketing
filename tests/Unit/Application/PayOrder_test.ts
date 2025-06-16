@@ -64,7 +64,7 @@ Deno.test("PayOrder with valid input", async () => {
 
     }
 
-});    
+});
 
 
 Deno.test("PayOrder when order is not found", async () => {
